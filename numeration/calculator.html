@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Калькулятор систем счисления: перевод чисел между двоичной, восьмеричной, десятичной и шестнадцатеричной системами с проверкой и объяснением каждого шага.">
+  <meta name="theme-color" content="#f2efe6">
+  <title>Калькулятор систем счисления</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230c0c0c'/%3E%3Ctext x='32' y='44' font-family='Arial Narrow,Arial' font-size='30' font-weight='700' fill='%23f2efe6' text-anchor='middle'%3E01%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/editorial.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body class="theme-editorial">
+  <a class="skip-link" href="#main">Перейти к содержанию</a>
+
+  <header class="site-header">
+    <div class="masthead">
+      <a class="brand" href="index.html" aria-label="Системы счисления — на главную">
+        <span class="brand-no">01</span>
+        <span class="brand-title"><span>Системы</span><span>счисления</span></span>
+      </a>
+      <nav class="site-nav" aria-label="Основная навигация">
+        <a href="index.html">Главная</a>
+        <a href="theory.html">Реферат</a>
+        <a href="calculator.html" class="is-active">Калькулятор</a>
+        <a href="truth-table.html">Таблицы истинности</a>
+        <a href="test.html">Тест</a>
+        <a href="sources.html">Источники</a>
+      </nav>
+      <a class="header-cta" href="truth-table.html">Таблицы истинности ↗</a>
+      <button class="nav-toggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobileMenu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <div class="mobile-menu" id="mobileMenu">
+      <ul>
+        <li><a href="index.html">Главная <span aria-hidden="true">↗</span></a></li>
+        <li><a href="theory.html">Реферат <span aria-hidden="true">↗</span></a></li>
+        <li><a href="calculator.html" class="is-active">Калькулятор <span aria-hidden="true">↗</span></a></li>
+        <li><a href="truth-table.html">Таблицы истинности <span aria-hidden="true">↗</span></a></li>
+        <li><a href="test.html">Тест <span aria-hidden="true">↗</span></a></li>
+        <li><a href="sources.html">Источники <span aria-hidden="true">↗</span></a></li>
+      </ul>
+      <a class="btn btn-primary btn-block" href="truth-table.html">Открыть таблицы</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="calc-hero">
+      <div class="wrap">
+        <div class="meta-row">
+          <span>Инструмент · проект 01</span>
+          <span>Основания 2 · 8 · 10 · 16</span>
+          <span>Демидов Иван · 8В</span>
+        </div>
+        <h1>Калькулятор <em>чисел</em></h1>
+        <p class="lead">Перевод между четырьмя системами счисления. Введите число, выберите основание — результат появится сразу, вместе с разложением, делением и проверкой.</p>
+      </div>
+    </section>
+
+    <section class="calc-page">
+      <div class="wrap">
+        <div class="calc-machine">
+          <form class="calc-form" id="calcForm" novalidate>
+            <div class="calc-field">
+              <div class="field-head">
+                <span>01 / Откуда</span>
+                <span id="fromAlphabet">цифры 0–9</span>
+              </div>
+              <div class="base-switch" data-role="from" role="group" aria-label="Исходная система счисления">
+                <button type="button" data-base="2"><b>2</b><span>двоичная</span></button>
+                <button type="button" data-base="8"><b>8</b><span>восьмеричная</span></button>
+                <button type="button" data-base="10" class="is-active"><b>10</b><span>десятичная</span></button>
+                <button type="button" data-base="16"><b>16</b><span>шестнадцатеричная</span></button>
+              </div>
+              <label class="sr-only" for="calcInput">Число в исходной системе</label>
+              <input class="calc-input" id="calcInput" name="value" type="text" inputmode="text" autocomplete="off" spellcheck="false" value="25" aria-describedby="calcError calcFromHint">
+              <p class="calc-error" id="calcError" role="alert"></p>
+              <div class="calc-examples" id="calcExamples" aria-label="Примеры чисел"></div>
+            </div>
+
+            <div class="calc-swap-row">
+              <button class="calc-swap" id="calcSwap" type="button" title="Поменять системы местами" aria-label="Поменять системы местами">⇅</button>
+            </div>
+
+            <div class="calc-field">
+              <div class="field-head">
+                <span>02 / Куда</span>
+                <span id="toAlphabet">цифры 0–1</span>
+              </div>
+              <div class="base-switch" data-role="to" role="group" aria-label="Целевая система счисления">
+                <button type="button" data-base="2" class="is-active"><b>2</b><span>двоичная</span></button>
+                <button type="button" data-base="8"><b>8</b><span>восьмеричная</span></button>
+                <button type="button" data-base="10"><b>10</b><span>десятичная</span></button>
+                <button type="button" data-base="16"><b>16</b><span>шестнадцатеричная</span></button>
+              </div>
+              <p class="mono" id="calcFromHint" style="margin-top:.7rem;color:var(--muted);font-size:.64rem">Можно вводить только цифры выбранной системы. Пробелы и знак минус допустимы.</p>
+            </div>
+          </form>
+
+          <div class="calc-output" aria-live="polite">
+            <div class="kicker">Результат</div>
+            <div class="calc-result-label" id="calcResultLabel">Двоичная запись</div>
+            <p class="calc-result" id="calcResult">11001</p>
+            <div class="calc-result-base" id="calcResultBase">Основание 2 · двоичная система</div>
+            <div class="calc-decimal">
+              <span>В десятичной системе</span>
+              <strong id="calcDecimal">25</strong>
+            </div>
+            <div class="calc-output-actions">
+              <button class="btn btn-sm" type="button" id="calcCopy">Копировать число</button>
+              <button class="btn btn-sm" type="button" id="calcLink">Скопировать ссылку</button>
+            </div>
+            <p class="calc-verify" id="calcVerify"></p>
+          </div>
+        </div>
+
+        <section class="calc-details" id="calcDetails" aria-labelledby="calcDetailsTitle">
+          <div class="calc-details-head">
+            <h2 id="calcDetailsTitle">Как получилось</h2>
+            <span id="calcPath">10 → 2</span>
+          </div>
+          <div class="work-grid">
+            <section class="work-block" id="workSource">
+              <span class="work-kicker">Шаг 1 · разложение</span>
+              <h3>Откуда в десятичную</h3>
+              <p class="work-empty">Число уже десятичное.</p>
+            </section>
+            <section class="work-block" id="workTarget">
+              <span class="work-kicker">Шаг 2 · деление</span>
+              <h3>Из десятичной дальше</h3>
+              <p class="work-empty">Результат уже десятичный.</p>
+            </section>
+            <section class="work-block" id="workCheck">
+              <span class="work-kicker">Шаг 3 · проверка</span>
+              <h3>Обратный перевод</h3>
+              <p class="work-empty">Введите число, чтобы увидеть проверку.</p>
+            </section>
+          </div>
+        </section>
+
+        <section class="calc-explainer">
+          <div>
+            <div class="kicker">Правила</div>
+            <h2>Два способа перевода</h2>
+          </div>
+          <div>
+            <p><strong>Из любой системы в десятичную</strong> — разложить число по степеням основания: каждая цифра умножается на q в степени своего разряда, результаты складываются.</p>
+            <p><strong>Из десятичной в любую</strong> — последовательно делить на основание и записывать остатки. Остатки читаются снизу вверх: первый остаток — младшая цифра.</p>
+            <p>Для пар 2 ↔ 8 и 2 ↔ 16 работает быстрый путь: восьмеричная цифра — это три бита, шестнадцатеричная — четыре. Калькулятор показывает и общий, и быстрый способ.</p>
+            <p><a class="arrow-link" href="theory.html#decimal">Подробнее в разделе о делении <span aria-hidden="true">→</span></a></p>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-top">
+        <div>
+          <div class="footer-kicker">Учебный проект · информатика · 8В · 2026</div>
+          <p class="footer-big"><span>Системы</span><span>счисления</span></p>
+        </div>
+        <div class="footer-cols">
+          <div class="footer-col">
+            <h4>Разделы</h4>
+            <ul>
+              <li><a href="index.html">Главная</a></li>
+              <li><a href="theory.html">Реферат</a></li>
+              <li><a href="truth-table.html">Таблицы истинности</a></li>
+              <li><a href="test.html">Итоговый тест</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Проект</h4>
+            <ul>
+              <li><a href="sources.html">Источники и изображения</a></li>
+              <li><a href="theory.html#comparison">Сравнительная таблица</a></li>
+              <li><a href="theory.html#application">Применение</a></li>
+              <li><a href="index.html#about">О работе</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span><strong>Учебный проект · 8В · Иван Демидов</strong></span>
+        <span>Все вычисления выполняются в браузере · © 2026</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/base-core.js"></script>
+  <script src="assets/js/calculator.js"></script>
+  <script src="assets/js/site.js"></script>
+</body>
+</html>

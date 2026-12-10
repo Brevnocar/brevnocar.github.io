@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Реферат по информатике для 8 класса: история систем счисления, двоичная, восьмеричная, десятичная и шестнадцатеричная системы, перевод чисел и применение в компьютерах.">
+  <meta name="theme-color" content="#f2efe6">
+  <title>Системы счисления — реферат по информатике, 8 класс</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230c0c0c'/%3E%3Ctext x='32' y='44' font-family='Arial Narrow,Arial' font-size='30' font-weight='700' fill='%23f2efe6' text-anchor='middle'%3E01%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/editorial.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body class="theme-editorial">
+  <a class="skip-link" href="#main">Перейти к содержанию</a>
+
+  <header class="site-header">
+    <div class="masthead">
+      <a class="brand" href="index.html" aria-label="Системы счисления — на главную">
+        <span class="brand-no">01</span>
+        <span class="brand-title"><span>Системы</span><span>счисления</span></span>
+      </a>
+      <nav class="site-nav" aria-label="Основная навигация">
+        <a href="index.html" class="is-active">Главная</a>
+        <a href="theory.html">Реферат</a>
+        <a href="calculator.html">Калькулятор</a>
+        <a href="truth-table.html">Таблицы истинности</a>
+        <a href="test.html">Тест</a>
+        <a href="sources.html">Источники</a>
+      </nav>
+      <a class="header-cta" href="calculator.html">Перевести число ↗</a>
+      <button class="nav-toggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobileMenu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <div class="mobile-menu" id="mobileMenu">
+      <ul>
+        <li><a href="index.html" class="is-active">Главная <span aria-hidden="true">↗</span></a></li>
+        <li><a href="theory.html">Реферат <span aria-hidden="true">↗</span></a></li>
+        <li><a href="calculator.html">Калькулятор <span aria-hidden="true">↗</span></a></li>
+        <li><a href="truth-table.html">Таблицы истинности <span aria-hidden="true">↗</span></a></li>
+        <li><a href="test.html">Тест <span aria-hidden="true">↗</span></a></li>
+        <li><a href="sources.html">Источники <span aria-hidden="true">↗</span></a></li>
+      </ul>
+      <a class="btn btn-primary btn-block" href="calculator.html">Перевести число</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="home-hero">
+      <div class="wrap">
+        <div class="home-hero-grid">
+          <div class="hero-copy">
+            <div class="hero-meta">
+              <span>Проект 01 · 2026</span>
+              <span>Информатика · 8 класс</span>
+              <span>Реферат</span>
+            </div>
+            <h1 class="hero-title">
+              <span>Системы</span>
+              <span class="outline">счисления</span>
+            </h1>
+            <p class="hero-sub">Четыре способа записать одно и то же число — и целая история о том, как человечество научило машины считать. Двоичная, восьмеричная, десятичная и шестнадцатеричная системы: от клинописи до процессора.</p>
+            <div class="hero-byline">
+              <span>Автор</span>
+              <strong>Демидов Иван</strong>
+              <span>8В</span>
+              <span>2026</span>
+            </div>
+            <div class="hero-actions">
+              <a class="btn btn-primary btn-lg" href="theory.html">Читать реферат <span aria-hidden="true">→</span></a>
+              <a class="btn btn-lg" href="calculator.html">Открыть калькулятор</a>
+            </div>
+          </div>
+
+          <figure class="hero-figure">
+            <img src="assets/img/circuit.jpg" alt="Макросъёмка печатной платы и микросхем" loading="eager" decoding="async">
+            <div class="hero-figure-note">
+              <span>Одно число — четыре записи</span>
+              <strong>25₁₀ = 11001₂</strong>
+            </div>
+            <figcaption>
+              <span>Печатная плата · макросъёмка</span>
+              <span>Фото: Harland Quarrington / Wikimedia Commons / OGL v1.0</span>
+            </figcaption>
+          </figure>
+        </div>
+        <div class="hero-foot">
+          <span>10 разделов · 13 фотографий · 1 калькулятор</span>
+          <span>Листайте вниз · содержание ↓</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="system-band" aria-hidden="true">
+      <div class="system-band-inner">
+        <b>Двоичная</b><i>02</i>
+        <em>Восьмеричная</em><i>08</i>
+        <b>Десятичная</b><i>10</i>
+        <em>Шестнадцатеричная</em><i>16</i>
+        <b>Двоичная</b><i>02</i>
+        <em>Восьмеричная</em><i>08</i>
+        <b>Десятичная</b><i>10</i>
+        <em>Шестнадцатеричная</em><i>16</i>
+      </div>
+    </div>
+
+    <section class="section" id="about">
+      <div class="wrap">
+        <div class="abstract-grid">
+          <aside class="abstract-aside">
+            <strong>О работе</strong>
+            <p>Реферат по информатике. Тема: позиционные системы счисления и их применение в цифровой технике.</p>
+            <p>Объём: 10 разделов. Все примеры пересчитаны вручную и проверены независимым алгоритмом.</p>
+          </aside>
+          <div class="abstract-copy">
+            <p>Мы привыкли, что число — это просто запись. Но за каждой цифрой стоит договорённость: сколько символов использовать, что означает позиция и как перейти от одной системы к другой.</p>
+            <p class="dropcap">В этом реферате системы счисления рассматриваются не как набор формул, а как история мышления: от насечек на кости и клинописи Месопотамии до двоичных регистров и шестнадцатеричных адресов памяти. Мы разберём, почему компьютер выбрал две цифры, как устроены разряды и основание, научимся переводить числа без калькулятора и проверим каждый шаг.</p>
+            <p>Материал опирается на школьный учебник информатики для 8 класса, справочные статьи и первоисточники. Ссылки и подписи к изображениям собраны в разделе «Источники».</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contents">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="kicker">Содержание</div>
+          </div>
+          <div>
+            <h2>Десять разделов</h2>
+            <p>От определения и истории — к четырём системам, сравнительной таблице и применению в информатике.</p>
+          </div>
+        </div>
+
+        <div class="index-list">
+          <a class="index-row" href="theory.html#intro">
+            <span class="index-num">01</span>
+            <span class="index-title">Введение</span>
+            <span class="index-desc">Зачем нужны разные системы и о чём этот реферат.</span>
+            <span class="index-arrow">↗</span>
+          </a>
+          <a class="index-row" href="theory.html#history">
+            <span class="index-num">02</span>
+            <span class="index-title">История систем счисления</span>
+            <span class="index-desc">Насечки, клинопись, римские цифры, индийский ноль и Лейбниц.</span>
+            <span class="index-arrow">↗</span>
+          </a>
+          <a class="index-row" href="theory.html#basics">
+            <span class="index-num">03</span>
+            <span class="index-title">Что такое система счисления</span>
+            <span class="index-desc">Алфавит, основание, разряды, позиционные и непозиционные системы.</span>
+            <span class="index-arrow">↗</span>
+          </a>
+          <a class="index-row" href="theory.html#binary">
+            <span class="index-num">04</span>
+            <span class="index-title">Двоичная система</span>
+            <span class="index-desc">Две цифры, степени двойки, перевод и арифметика.</span>
+            <span class="index-arrow">↗</span>
+          </a>
+          <a class="index-row" href="theory.html#octal">
+            <span class="index-num">05</span>
+            <span class="index-title">Восьмеричная система</span>
+            <span class="index-desc">Триады, права доступа Unix и компактная запись кода.</span>
+            <span class="index-arrow">↗</span>
+          </a>
+          <a class="index-row" href="theory.html#decimal">
+            <span class="index-num">06</span>
+            <span class="index-title">Десятичная система</span>
+            <span class="index-desc">Привычные десять цифр и универсальный алгоритм деления.</span>
+            <span class="index-arrow">↗</span>
+          </a>
+          <a class="index-row" href="theory.html#hex">
+            <span class="index-num">07</span>
+            <span class="index-title">Шестнадцатеричная система</span>
+            <span class="index-desc">Буквы A–F, тетрады, цвета и адреса памяти.</span>
+            <span class="index-arrow">↗</span>
+          </a>
+          <a class="index-row" href="theory.html#comparison">
+            <span class="index-num">08</span>
+            <span class="index-title">Сравнительная таблица</span>
+            <span class="index-desc">Числа от 0 до 15 в четырёх системах — одна общая таблица.</span>
+            <span class="index-arrow">↗</span>
+          </a>
+          <a class="index-row" href="theory.html#application">
+            <span class="index-num">09</span>
+            <span class="index-title">Применение в информатике</span>
+            <span class="index-desc">Биты, байты, цвета, права доступа и память компьютера.</span>
+            <span class="index-arrow">↗</span>
+          </a>
+          <a class="index-row" href="theory.html#conclusion">
+            <span class="index-num">10</span>
+            <span class="index-title">Заключение</span>
+            <span class="index-desc">Что связывает древний счёт и современный процессор.</span>
+            <span class="index-arrow">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="number-feature" id="number">
+      <div class="wrap">
+        <div>
+          <div class="kicker">Одно число</div>
+          <h2>25<em>₁₀</em></h2>
+          <p>Включённые разряды: 16 + 8 + 1. Каждый бит — следующая степень двойки, поэтому запись меняется, а величина остаётся той же.</p>
+          <div class="bit-strip" aria-label="Число 25 в восьми битах">
+            <span>0</span><span>0</span><span>0</span><span class="on">1</span><span class="on">1</span><span>0</span><span>0</span><span class="on">1</span>
+          </div>
+          <p style="margin-top:1rem"><a class="arrow-link" href="theory.html#comparison">Смотреть таблицу четырёх систем <span aria-hidden="true">→</span></a></p>
+        </div>
+        <div class="number-forms">
+          <div class="number-form"><span class="base">Основание 2</span><strong>11001</strong><span class="base">двоичная</span></div>
+          <div class="number-form"><span class="base">Основание 8</span><strong>31</strong><span class="base">восьмеричная</span></div>
+          <div class="number-form"><span class="base">Основание 10</span><strong>25</strong><span class="base">десятичная</span></div>
+          <div class="number-form"><span class="base">Основание 16</span><strong>19</strong><span class="base">шестнадцатеричная</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="practice">
+      <div class="wrap">
+        <div class="section-head">
+          <div><div class="kicker">Практика</div></div>
+          <div>
+            <h2>Проверить руками</h2>
+            <p>Один калькулятор для перевода чисел и один генератор таблиц истинности. Оба считают в браузере, без сервера и готовых ответов.</p>
+          </div>
+        </div>
+        <div class="practice-list">
+          <a class="practice-row" href="calculator.html">
+            <span class="practice-num">01</span>
+            <span class="practice-title">Калькулятор систем счисления</span>
+            <span class="practice-desc">Перевод между основаниями 2, 8, 10 и 16 с проверкой каждого шага: деление, разложение, триады и тетрады.</span>
+            <span class="practice-arrow">↗</span>
+          </a>
+          <a class="practice-row" href="truth-table.html">
+            <span class="practice-num">02</span>
+            <span class="practice-title">Генератор таблиц истинности</span>
+            <span class="practice-desc">Логические выражения с отрицанием, конъюнкцией и дизъюнкцией. Черта рисуется прямо над операндом.</span>
+            <span class="practice-arrow">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="photo-feature" aria-labelledby="history-quote">
+      <img src="assets/img/cuneiform.jpg" alt="Глиняная клинописная табличка из Месопотамии" loading="lazy" decoding="async">
+      <div class="photo-feature-content">
+        <div>
+          <div class="kicker">Из раздела истории</div>
+          <blockquote id="history-quote">Числа старше письменности.</blockquote>
+        </div>
+        <div class="fig-meta">
+          <p>Глиняная табличка с клинописью. Письменный счёт возник в Месопотамии около 3000 г. до н. э.</p>
+          <p>Wikimedia Commons · Public domain · <a href="theory.html#history" style="color:#fff;border-bottom:1px solid currentColor">Читать историю →</a></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta" id="test">
+      <div class="wrap">
+        <div class="cta-grid">
+          <div>
+            <div class="kicker">Проверка знаний</div>
+            <h2>Проверить <em>себя</em></h2>
+          </div>
+          <div>
+            <p>10 вопросов по системам счисления, переводу чисел, двоичной арифметике и таблицам истинности. После проверки — разбор каждого ответа.</p>
+            <div class="cta-actions">
+              <a class="btn btn-primary btn-lg" href="test.html">Пройти тест <span aria-hidden="true">→</span></a>
+              <a class="btn btn-lg" href="sources.html">Источники</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-top">
+        <div>
+          <div class="footer-kicker">Учебный проект · информатика · 8В · 2026</div>
+          <p class="footer-big"><span>Системы</span><span>счисления</span></p>
+        </div>
+        <div class="footer-cols">
+          <div class="footer-col">
+            <h4>Разделы</h4>
+            <ul>
+              <li><a href="theory.html">Реферат</a></li>
+              <li><a href="calculator.html">Калькулятор</a></li>
+              <li><a href="truth-table.html">Таблицы истинности</a></li>
+              <li><a href="test.html">Итоговый тест</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Проект</h4>
+            <ul>
+              <li><a href="sources.html">Источники и изображения</a></li>
+              <li><a href="theory.html#comparison">Сравнительная таблица</a></li>
+              <li><a href="theory.html#history">История счёта</a></li>
+              <li><a href="index.html#about">О работе</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span><strong>Учебный проект · 8В · Иван Демидов</strong></span>
+        <span>Все вычисления выполняются в браузере · © 2026</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/base-core.js"></script>
+  <script src="assets/js/site.js"></script>
+</body>
+</html>

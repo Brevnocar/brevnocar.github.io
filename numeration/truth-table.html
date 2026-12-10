@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Интерактивный генератор таблиц истинности: переменные A–H, операции НЕ, И, ИЛИ, XOR, импликация и эквивалентность, промежуточные столбцы, копирование и скачивание CSV.">
+  <meta name="theme-color" content="#f2efe6">
+  <title>Генератор таблиц истинности — Системы счисления</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230c0c0c'/%3E%3Ctext x='32' y='44' font-family='Arial Narrow,Arial' font-size='30' font-weight='700' fill='%23f2efe6' text-anchor='middle'%3E01%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/editorial.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body class="theme-editorial">
+  <a class="skip-link" href="#main">Перейти к содержанию</a>
+
+  <header class="site-header">
+    <div class="masthead">
+      <a class="brand" href="index.html" aria-label="Системы счисления — на главную">
+        <span class="brand-no">01</span>
+        <span class="brand-title"><span>Системы</span><span>счисления</span></span>
+      </a>
+      <nav class="site-nav" aria-label="Основная навигация">
+        <a href="index.html">Главная</a>
+        <a href="theory.html">Реферат</a>
+        <a href="calculator.html">Калькулятор</a>
+        <a href="truth-table.html" class="is-active">Таблицы истинности</a>
+        <a href="test.html">Тест</a>
+        <a href="sources.html">Источники</a>
+      </nav>
+      <a class="header-cta" href="calculator.html">Перевести число ↗</a>
+      <button class="nav-toggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobileMenu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <div class="mobile-menu" id="mobileMenu">
+      <ul>
+        <li><a href="index.html">Главная <span aria-hidden="true">↗</span></a></li>
+        <li><a href="theory.html">Реферат <span aria-hidden="true">↗</span></a></li>
+        <li><a href="calculator.html">Калькулятор <span aria-hidden="true">↗</span></a></li>
+        <li><a href="truth-table.html" class="is-active">Таблицы истинности <span aria-hidden="true">↗</span></a></li>
+        <li><a href="test.html">Тест <span aria-hidden="true">↗</span></a></li>
+        <li><a href="sources.html">Источники <span aria-hidden="true">↗</span></a></li>
+      </ul>
+      <a class="btn btn-primary btn-block" href="calculator.html">Перевести число</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="tool-hero">
+      <div class="wrap">
+        <div class="meta-row">
+          <span>Инструмент · математическая логика</span>
+          <span>2ⁿ строк · до 8 переменных</span>
+          <span>Демидов Иван · 8В</span>
+        </div>
+        <div class="kicker">Логика внутри компьютера</div>
+        <h1>Таблицы <em>истинности</em></h1>
+        <p class="lead">Введите логическое выражение — сайт создаст все комбинации переменных, посчитает каждое действие в отдельном столбце и покажет итог. Значения вычисляются алгоритмом, а не берутся из заготовки.</p>
+      </div>
+    </section>
+
+    <section class="tool-page">
+      <div class="wrap">
+        <div class="panel truth-tool">
+          <div class="truth-builder">
+            <div class="field">
+              <div class="field-label" id="exprLabel">Логическое выражение</div>
+              <div class="expr-row">
+                <div class="expr-input-wrap">
+                  <div id="exprInput" class="expr-editor" contenteditable="true" role="textbox" aria-multiline="false" aria-labelledby="exprLabel" aria-describedby="exprHelp" spellcheck="false" data-placeholder="Например: A ∨ B ∨ C"></div>
+                </div>
+                <button class="btn btn-primary" type="button" id="buildBtn">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 5h16M4 12h16M4 19h10"/></svg>
+                  Построить
+                </button>
+                <button class="btn btn-ghost" type="button" id="clearExprBtn">Очистить</button>
+              </div>
+              <div class="expr-tools" id="exprHelp">
+                <span>Вставить:</span>
+                <button class="key" type="button" data-insert="¬" title="НЕ (отрицание). На экране появится черта">¬</button>
+                <button class="key" type="button" data-insert="∧" title="И (конъюнкция)">∧</button>
+                <button class="key" type="button" data-insert="∨" title="ИЛИ (дизъюнкция)">∨</button>
+                <button class="key" type="button" data-insert="⊕" title="XOR (исключающее ИЛИ)">⊕</button>
+                <button class="key" type="button" data-insert="→" title="Импликация">→</button>
+                <button class="key" type="button" data-insert="↔" title="Эквивалентность">↔</button>
+                <button class="key" type="button" data-insert="(" title="Левая скобка">(</button>
+                <button class="key" type="button" data-insert=")" title="Правая скобка">)</button>
+                <span class="sep" aria-hidden="true"></span>
+                <span>Буквы:</span>
+                <button class="key var" type="button" data-insert-var="A">A</button>
+                <button class="key var" type="button" data-insert-var="B">B</button>
+                <button class="key var" type="button" data-insert-var="C">C</button>
+              </div>
+              <div class="overline-tool">
+                <button class="btn btn-soft btn-sm overline-btn" type="button" id="overlineBtn" title="Выделите букву или группу в скобках, затем нажмите кнопку">
+                  <span class="bar-sample" aria-hidden="true">A</span>
+                  Черта над выражением
+                </button>
+                <button class="btn btn-ghost btn-sm" type="button" id="removeOverlineBtn" title="Снять черту с выделенной части">Снять черту</button>
+                <span class="overline-hint" id="overlineHint">Нажмите кнопку и введите букву — или выделите часть выражения</span>
+              </div>
+              <div class="preset-row">
+                <span class="label">Примеры:</span>
+                <button class="preset-chip notebook" type="button" data-expr="A ∨ B ∨ ¬C" data-negate="1" data-showall="0">Как в тетради</button>
+                <button class="preset-chip" type="button" data-expr="(A ∧ B) ∨ ¬C" data-showall="1"><span data-logic-expr="(A ∧ B) ∨ ¬C">(A ∧ B) ∨ ¬C</span></button>
+                <button class="preset-chip" type="button" data-expr="A ⊕ B" data-showall="1">A ⊕ B</button>
+                <button class="preset-chip" type="button" data-expr="(A → B) ∧ (B → C)" data-showall="1">(A → B) ∧ (B → C)</button>
+                <button class="preset-chip" type="button" data-expr="A ↔ B" data-showall="1">A ↔ B</button>
+              </div>
+              <div class="preset-row">
+                <span class="label">С чертой:</span>
+                <button class="preset-chip" type="button" data-expr="A ∨ ¬B" data-showall="1"><span data-logic-expr="A ∨ ¬B">A ∨ ¬B</span></button>
+                <button class="preset-chip" type="button" data-expr="A ∨ ¬B ∨ ¬C" data-showall="1"><span data-logic-expr="A ∨ ¬B ∨ ¬C">A ∨ ¬B ∨ ¬C</span></button>
+                <button class="preset-chip" type="button" data-expr="A ∨ ¬(B ∧ C)" data-showall="1"><span data-logic-expr="A ∨ ¬(B ∧ C)">A ∨ ¬(B ∧ C)</span></button>
+                <button class="preset-chip" type="button" data-expr="¬(A ∨ B ∧ C)" data-showall="1"><span data-logic-expr="¬(A ∨ B ∧ C)">¬(A ∨ B ∧ C)</span></button>
+                <button class="preset-chip" type="button" data-expr="(¬A ∨ B) ∧ C" data-showall="1"><span data-logic-expr="(¬A ∨ B) ∧ C">(¬A ∨ B) ∧ C</span></button>
+              </div>
+            </div>
+
+            <div class="builder-options">
+              <label class="switch">
+                <input type="checkbox" id="negateWhole">
+                <span class="track"></span>
+                <span>Отрицание всего выражения (черта над всем)</span>
+              </label>
+              <label class="switch">
+                <input type="checkbox" id="showAll" checked>
+                <span class="track"></span>
+                <span>Показывать все промежуточные столбцы</span>
+              </label>
+              <button class="btn btn-ghost btn-sm" type="button" id="addVarBtn">+ Переменная</button>
+              <div class="var-chips" id="varChips"></div>
+            </div>
+
+            <div class="alert" id="exprError" role="alert" hidden></div>
+          </div>
+
+          <div class="truth-output" id="truthOutput">
+            <div class="truth-empty">
+              <span class="empty-icon">A∨B</span>
+              <h3>Таблица появится здесь</h3>
+              <p>Введите выражение и нажмите «Построить». Отрицание можно ввести символом ¬ или кнопкой «Черта над выражением» — на экране оно покажется чертой.</p>
+            </div>
+          </div>
+
+          <div class="truth-actions" id="truthActions" hidden>
+            <button class="btn btn-soft btn-sm" type="button" id="copyTable">Копировать таблицу</button>
+            <button class="btn btn-ghost btn-sm" type="button" id="downloadCsv">Скачать CSV</button>
+            <span class="meta" id="tableMeta"></span>
+          </div>
+
+          <details class="truth-help">
+            <summary>Как записывать выражение: операции и приоритет</summary>
+            <div class="help-body">
+              <p>Поддерживаются символы <span class="mono">¬</span> (НЕ), <span class="mono">∧</span> или <span class="mono">&amp;</span> (И), <span class="mono">∨</span> или <span class="mono">|</span> (ИЛИ), <span class="mono">⊕</span> или <span class="mono">^</span> (XOR), <span class="mono">→</span> (импликация), <span class="mono">↔</span> (эквивалентность). Переменные — латинские буквы A–H; регистр не важен.</p>
+              <p><strong>Два способа поставить черту.</strong> Первый: нажмите «Черта над выражением» и введите букву — она сразу появится с чертой. Второй: выделите уже написанную букву или группу и нажмите ту же кнопку. Кнопка «Снять черту» убирает отрицание с выделенного фрагмента.</p>
+              <p>Черта — это та же операция НЕ, только в школьной записи. Она строится по разобранному выражению (AST), поэтому её область действия всегда совпадает с вычислениями в таблице. При копировании таблицы и экспорте CSV отрицание сохраняется знаком <span class="mono">¬</span> — так формула остаётся однозначной в Excel и Google Таблицах.</p>
+              <p>Приоритет: <span class="mono">¬</span> → <span class="mono">∧</span> → <span class="mono">⊕</span> → <span class="mono">∨</span> → <span class="mono">→</span> → <span class="mono">↔</span>. Скобки меняют порядок. Отрицание всего выражения добавляет отдельный итоговый столбец, как в таблице из тетради.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ТЕОРИЯ ============ -->
+    <section class="section" id="how">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="eyebrow">Теория</div>
+          <h2>Как строится таблица истинности</h2>
+          <p>Таблица истинности показывает, какое значение принимает сложное высказывание при каждом возможном наборе значений переменных.</p>
+        </div>
+
+        <div class="split" style="gap:2rem; align-items:start">
+          <div class="reveal">
+            <div class="definition">
+              <span class="term">Таблица истинности</span> — таблица, в которой перечислены все возможные наборы значений логических переменных и результат вычисления выражения для каждого набора.
+            </div>
+            <h3>Алгоритм построения</h3>
+            <ol>
+              <li>Определить количество переменных <span class="math">k</span> и операций <span class="math">m</span>.</li>
+              <li>Посчитать строки: <span class="math">2<sup>k</sup></span> (без строки заголовка) и столбцы: <span class="math">k + m</span>.</li>
+              <li>Заполнить столбцы переменных всеми комбинациями 0 и 1. Удобно считать их как двоичные числа по возрастанию.</li>
+              <li>Выполнять операции в порядке приоритета, записывая каждое промежуточное значение в отдельный столбец.</li>
+              <li>Последний столбец — итоговый результат выражения.</li>
+            </ol>
+            <div class="callout remember">
+              <span class="callout-icon">!</span>
+              <div class="callout-body">
+                <span class="callout-title">Запомни</span>
+                <p>Для k переменных получается 2ᵏ строк: 1 переменная — 2 строки, 2 — 4, 3 — 8, 4 — 16. Именно поэтому таблица для четырёх переменных такая длинная.</p>
+              </div>
+            </div>
+            <h3>Зачем нужны промежуточные столбцы</h3>
+            <p>Сложное выражение удобно вычислять по шагам. Сначала выполняем отрицания, затем И, XOR, ИЛИ и остальные операции. Каждый шаг фиксируется в своём столбце — так видно, откуда взялся итог, и легко найти ошибку.</p>
+            <p>Например, для <span class="math" data-logic-expr="A ∨ B ∨ ¬C">A ∨ B ∨ ¬C</span> сначала считается <span class="math" data-logic-expr="¬C">¬C</span>, затем всё выражение. Генератор автоматически добавляет столбец для каждого действия и нумерует шаги.</p>
+          </div>
+
+          <div class="reveal" style="--delay:.1s">
+            <div class="table-wrap">
+              <table class="data-table">
+                <caption>Значения базовых операций для двух переменных</caption>
+                <thead><tr><th>A</th><th>B</th><th data-logic-expr="¬A">¬A</th><th>A ∧ B</th><th>A ∨ B</th><th>A ⊕ B</th><th>A → B</th><th>A ↔ B</th></tr></thead>
+                <tbody>
+                  <tr><td class="num">0</td><td class="num">0</td><td class="num">1</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">1</td><td class="num">1</td></tr>
+                  <tr><td class="num">0</td><td class="num">1</td><td class="num">1</td><td class="num">0</td><td class="num">1</td><td class="num">1</td><td class="num">1</td><td class="num">0</td></tr>
+                  <tr><td class="num">1</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">1</td><td class="num">1</td><td class="num">0</td><td class="num">0</td></tr>
+                  <tr><td class="num">1</td><td class="num">1</td><td class="num">0</td><td class="num">1</td><td class="num">1</td><td class="num">0</td><td class="num">1</td><td class="num">1</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="ops-grid" style="margin-top:1rem">
+              <div class="op-card"><h4><span class="math" data-logic-expr="¬A">¬A</span> — НЕ</h4><p>Меняет значение на противоположное: 0 становится 1, 1 становится 0.</p></div>
+              <div class="op-card"><h4><span class="op-symbol">∧</span> И</h4><p>Истинно только тогда, когда истинны оба операнда.</p></div>
+              <div class="op-card"><h4><span class="op-symbol">∨</span> ИЛИ</h4><p>Истинно, если истинен хотя бы один операнд.</p></div>
+              <div class="op-card"><h4><span class="op-symbol">⊕</span> XOR</h4><p>Истинно, когда операнды разные: ровно один из двух.</p></div>
+              <div class="op-card"><h4><span class="op-symbol">→</span> импликация</h4><p>Ложно только в случае «истина → ложь». Из истины не следует ложь.</p></div>
+              <div class="op-card"><h4><span class="op-symbol">↔</span> эквивалентность</h4><p>Истинно, когда значения совпадают: оба 0 или оба 1.</p></div>
+            </div>
+            <div class="callout fact" style="margin-top:1rem">
+              <span class="callout-icon">i</span>
+              <div class="callout-body">
+                <span class="callout-title">Порядок действий</span>
+                <p>Сначала скобки, затем <strong>НЕ</strong>, <span class="math">∧</span>, <span class="math">⊕</span>, <span class="math">∨</span>, <span class="math">→</span>, <span class="math">↔</span>. Если сомневаетесь — ставьте скобки: они делают запись однозначной.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="overline-examples reveal">
+          <div class="overline-examples-head">
+            <h3>Черта и её область действия</h3>
+            <p>Черта — это не украшение, а знак отрицания. Она закрывает ровно тот операнд, который отрицается в выражении.</p>
+          </div>
+          <div class="overline-grid">
+            <div class="overline-example">
+              <span class="math" data-logic-expr="A ∨ ¬B">A ∨ ¬B</span>
+              <small>Черта только над B</small>
+            </div>
+            <div class="overline-example">
+              <span class="math" data-logic-expr="A ∨ ¬B ∨ ¬C">A ∨ ¬B ∨ ¬C</span>
+              <small>Две независимые черты</small>
+            </div>
+            <div class="overline-example">
+              <span class="math" data-logic-expr="A ∨ ¬(B ∧ C)">A ∨ ¬(B ∧ C)</span>
+              <small>Черта над всей группой (B ∧ C)</small>
+            </div>
+            <div class="overline-example">
+              <span class="math" data-logic-expr="¬(A ∨ B ∧ C)">¬(A ∨ B ∧ C)</span>
+              <small>Одна общая черта над всем выражением</small>
+            </div>
+            <div class="overline-example">
+              <span class="math" data-logic-expr="(¬A ∨ B) ∧ C">(¬A ∨ B) ∧ C</span>
+              <small>Скобки показывают область действия</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="section" id="photo">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="eyebrow">Разбор фотографии</div>
+          <h2>Таблица из тетради — что на ней записано</h2>
+          <p>Мы разобрали фотографию и восстановили её таблицу. Это таблица истинности для трёх переменных A, B и C с промежуточным столбцом <span class="math" data-logic-expr="¬C">¬C</span> и отрицанием всего выражения.</p>
+        </div>
+
+        <div class="photo-layout">
+          <div class="reveal">
+            <div class="photo-note">
+              <span class="tag">Что именно изображено</span>
+              <p>В тетради построена таблица для выражения <span class="math" data-logic-expr="A ∨ B ∨ ¬C">A ∨ B ∨ ¬C</span>. Сначала выписан промежуточный результат <span class="math" data-logic-expr="¬C">¬C</span>, затем значение самого выражения, а последний столбец с чертой сверху — это <span class="math" data-logic-expr="¬(A ∨ B ∨ ¬C)">¬(A ∨ B ∨ ¬C)</span>, отрицание всего выражения.</p>
+            </div>
+            <h3 style="margin-top:1.2rem">Почему строк ровно восемь</h3>
+            <p>Переменных три: A, B и C. Значит, возможных наборов 2³ = 8. Строки удобно нумеровать двоичными числами от 000 до 111: в каждой следующей строке последняя переменная меняется чаще всех.</p>
+            <h3>Проверим одну строку</h3>
+            <p>Возьмём набор A = 0, B = 0, C = 1. Тогда <span class="math" data-logic-expr="¬C">¬C</span> = 0, а выражение <span class="math" data-logic-expr="A ∨ B ∨ ¬C">A ∨ B ∨ ¬C</span> = 0 ∨ 0 ∨ 0 = 0. Отрицание всего выражения даёт 1 — именно это значение стоит в последнем столбце. Все восемь строк пересчитаны заново, поэтому таблица на сайте и в тетради совпадают.</p>
+            <div class="callout remember">
+              <span class="callout-icon">!</span>
+              <div class="callout-body">
+                <span class="callout-title">Как повторить на сайте</span>
+                <p>Нажмите кнопку <strong>«Как в тетради»</strong> над генератором. Он подставит выражение <span class="math" data-logic-expr="A ∨ B ∨ ¬C">A ∨ B ∨ ¬C</span>, включит отрицание всего выражения и покажет те же столбцы: A, B, C, <span class="math" data-logic-expr="¬C">¬C</span>, <span class="math" data-logic-expr="A ∨ B ∨ ¬C">A ∨ B ∨ ¬C</span> и <span class="math" data-logic-expr="¬(A ∨ B ∨ ¬C)">¬(A ∨ B ∨ ¬C)</span>.</p>
+              </div>
+            </div>
+            <p class="lead-note">В цифровой версии строки идут строго по возрастанию кодов, значения выровнены, а каждый шаг подписан. Это удобнее для проверки, чем ручная запись.</p>
+          </div>
+
+          <div class="reveal" style="--delay:.1s">
+            <div class="panel" style="padding:1rem">
+              <div class="table-wrap" style="border:0;background:transparent">
+                <table class="data-table photo-table" aria-label="Восстановленная таблица истинности из тетради">
+                  <caption style="padding:.2rem .2rem .6rem">Восстановлено по фотографии · 2³ = 8 строк</caption>
+                  <thead>
+                    <tr><th>A</th><th>B</th><th>C</th><th data-logic-expr="¬C">¬C</th><th data-logic-expr="A ∨ B ∨ ¬C">A∨B∨¬C</th><th data-logic-expr="¬(A ∨ B ∨ ¬C)">¬(A∨B∨¬C)</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td class="one">0</td><td class="one">0</td><td class="one">0</td><td class="one">1</td><td class="one">1</td><td class="zero last-col">0</td></tr>
+                    <tr><td class="one">0</td><td class="one">0</td><td class="one">1</td><td class="zero">0</td><td class="zero">0</td><td class="one last-col">1</td></tr>
+                    <tr><td class="one">0</td><td class="one">1</td><td class="one">0</td><td class="one">1</td><td class="one">1</td><td class="zero last-col">0</td></tr>
+                    <tr><td class="one">0</td><td class="one">1</td><td class="one">1</td><td class="zero">0</td><td class="one">1</td><td class="zero last-col">0</td></tr>
+                    <tr><td class="one">1</td><td class="one">0</td><td class="one">0</td><td class="one">1</td><td class="one">1</td><td class="zero last-col">0</td></tr>
+                    <tr><td class="one">1</td><td class="one">0</td><td class="one">1</td><td class="zero">0</td><td class="one">1</td><td class="zero last-col">0</td></tr>
+                    <tr><td class="one">1</td><td class="one">1</td><td class="one">0</td><td class="one">1</td><td class="one">1</td><td class="zero last-col">0</td></tr>
+                    <tr><td class="one">1</td><td class="one">1</td><td class="one">1</td><td class="zero">0</td><td class="one">1</td><td class="zero last-col">0</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p class="lead-note" style="margin:.7rem .2rem 0">Последний столбец истинен только в одной строке — там, где A = 0, B = 0, C = 1.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-top">
+        <div>
+          <div class="footer-kicker">Учебный проект · информатика · 8В · 2026</div>
+          <p class="footer-big"><span>Системы</span><span>счисления</span></p>
+        </div>
+        <div class="footer-cols">
+          <div class="footer-col">
+            <h4>Разделы</h4>
+            <ul>
+              <li><a href="index.html">Главная</a></li>
+              <li><a href="theory.html">Реферат</a></li>
+              <li><a href="calculator.html">Калькулятор</a></li>
+              <li><a href="test.html">Итоговый тест</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Проект</h4>
+            <ul>
+              <li><a href="sources.html">Источники и изображения</a></li>
+              <li><a href="truth-table.html#photo">Разбор таблицы из тетради</a></li>
+              <li><a href="theory.html#comparison">Сравнительная таблица</a></li>
+              <li><a href="index.html#about">О работе</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span><strong>Учебный проект · 8В · Иван Демидов</strong></span>
+        <span>Все вычисления выполняются в браузере · © 2026</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/truth-core.js"></script>
+  <script src="assets/js/truth-render.js"></script>
+  <script src="assets/js/math-editor.js"></script>
+  <script src="assets/js/site.js"></script>
+  <script src="assets/js/truth.js"></script>
+</body>
+</html>

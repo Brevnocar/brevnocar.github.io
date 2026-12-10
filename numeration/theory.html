@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Реферат по информатике: история систем счисления, двоичная, восьмеричная, десятичная и шестнадцатеричная системы, сравнительная таблица и применение в компьютерах.">
+  <meta name="theme-color" content="#f2efe6">
+  <title>Реферат — Системы счисления</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230c0c0c'/%3E%3Ctext x='32' y='44' font-family='Arial Narrow,Arial' font-size='30' font-weight='700' fill='%23f2efe6' text-anchor='middle'%3E01%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/editorial.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body class="theme-editorial">
+  <a class="skip-link" href="#main">Перейти к содержанию</a>
+
+  <header class="site-header">
+    <div class="masthead">
+      <a class="brand" href="index.html" aria-label="Системы счисления — на главную">
+        <span class="brand-no">01</span>
+        <span class="brand-title"><span>Системы</span><span>счисления</span></span>
+      </a>
+      <nav class="site-nav" aria-label="Основная навигация">
+        <a href="index.html">Главная</a>
+        <a href="theory.html" class="is-active">Реферат</a>
+        <a href="calculator.html">Калькулятор</a>
+        <a href="truth-table.html">Таблицы истинности</a>
+        <a href="test.html">Тест</a>
+        <a href="sources.html">Источники</a>
+      </nav>
+      <a class="header-cta" href="calculator.html">Перевести число ↗</a>
+      <button class="nav-toggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobileMenu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <div class="mobile-menu" id="mobileMenu">
+      <ul>
+        <li><a href="index.html">Главная <span aria-hidden="true">↗</span></a></li>
+        <li><a href="theory.html" class="is-active">Реферат <span aria-hidden="true">↗</span></a></li>
+        <li><a href="calculator.html">Калькулятор <span aria-hidden="true">↗</span></a></li>
+        <li><a href="truth-table.html">Таблицы истинности <span aria-hidden="true">↗</span></a></li>
+        <li><a href="test.html">Тест <span aria-hidden="true">↗</span></a></li>
+        <li><a href="sources.html">Источники <span aria-hidden="true">↗</span></a></li>
+      </ul>
+      <a class="btn btn-primary btn-block" href="calculator.html">Перевести число</a>
+    </div>
+  </header>
+
+  <div class="progress-track" aria-hidden="true"><div class="progress-bar" id="progressBar"></div></div>
+
+  <main id="main">
+    <section class="theory-hero">
+      <div class="wrap">
+        <div class="meta-row">
+          <span>Реферат · проект 01</span>
+          <span>Информатика · 8В · 2026</span>
+          <span>Демидов Иван</span>
+        </div>
+        <div class="theory-hero-grid">
+          <div>
+            <div class="kicker">От клинописи до процессора</div>
+            <h1>Системы <em>счисления</em></h1>
+            <p class="lead">Как человечество научилось записывать количество — и почему компьютер до сих пор считает двумя цифрами.</p>
+          </div>
+          <div class="theory-facts">
+            <span><b>10</b> разделов</span>
+            <span><b>4</b> системы счисления</span>
+            <span><b>12</b> исторических фотографий</span>
+            <span><b>1</b> сравнительная таблица</span>
+            <span>Все примеры проверены независимым расчётом</span>
+          </div>
+        </div>
+        <figure class="theory-photo">
+          <img src="assets/img/datacenter.jpg" alt="Серверные стойки в современном дата-центре" loading="eager" decoding="async">
+          <figcaption>
+            <span>Современный дата-центр: двоичный код внутри каждой стойки</span>
+            <span>Фото: BalticServers.com · Wikimedia Commons · CC BY-SA 3.0</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <div class="wrap theory-shell">
+      <aside class="theory-nav" aria-label="Содержание реферата">
+        <p class="toc-title">Содержание</p>
+        <ol class="toc-list">
+          <li><a href="#intro">Введение</a></li>
+          <li><a href="#history">История систем счисления</a></li>
+          <li><a href="#basics">Что такое система счисления</a></li>
+          <li><a href="#binary">Двоичная система</a></li>
+          <li><a href="#octal">Восьмеричная система</a></li>
+          <li><a href="#decimal">Десятичная система</a></li>
+          <li><a href="#hex">Шестнадцатеричная система</a></li>
+          <li><a href="#comparison">Сравнительная таблица</a></li>
+          <li><a href="#application">Применение в информатике</a></li>
+          <li><a href="#conclusion">Заключение</a></li>
+        </ol>
+        <div class="toc-note">После теории проверьте себя в <a href="test.html">итоговом тесте</a> или переведите своё число в <a href="calculator.html">калькуляторе</a>.</div>
+      </aside>
+
+      <div class="theory-content">
+        <!-- 01 -->
+        <section class="chapter" id="intro">
+          <header class="chapter-head">
+            <span class="chapter-num">01</span>
+            <div>
+              <div class="kicker">Введение</div>
+              <h2>Зачем считать иначе</h2>
+              <p class="chapter-deck">Число — это не сама вещь, а её запись по определённым правилам. От того, какими знаками мы пользуемся, зависит, насколько удобно считать, хранить и передавать информацию.</p>
+            </div>
+          </header>
+          <div class="chapter-grid">
+            <aside class="chapter-aside">
+              <strong>Главный вопрос</strong>
+              <p>Почему одна и та же величина может выглядеть как 25, 11001, 31 и 19 — и все эти записи будут верными?</p>
+              <p>Ответ — в основании системы и весе разряда.</p>
+            </aside>
+            <div class="chapter-body">
+              <div class="prose">
+                <p>Мы редко задумываемся, почему в повседневной жизни используем десять цифр. Причина проста: считать на пальцах удобно. Но десятичная система — лишь одна из многих. Шумеры считали шестидесятками, римляне обходились семью символами, а компьютеры обходятся двумя.</p>
+                <p>Система счисления — это язык для записи чисел. Как любой язык, она имеет алфавит, правила и область применения. Двоичная система удобна электронике, восьмеричная — компактной записи двоичного кода, шестнадцатеричная — цветам и адресам памяти. Понимание этих систем связывает школьную математику с реальной цифровой техникой.</p>
+                <p>В реферате десять разделов. Сначала — история счёта и базовые определения. Затем — четыре системы счисления, одна общая сравнительная таблица и применение в информатике. В конце — заключение и практические инструменты: калькулятор перевода и генератор таблиц истинности.</p>
+                <div class="pullquote">Одна величина. <span>Четыре записи.</span> Ни одной ошибки.</div>
+                <p>Все числовые примеры в работе пересчитаны вручную и проверены независимым алгоритмом на BigInt. Это важно: в системах счисления легко перепутать разряд, степень или направление чтения остатков.</p>
+              </div>
+              <figure class="editorial-figure">
+                <img src="assets/img/abacus.jpg" alt="Деревянный абак с красными бусинами" loading="lazy" decoding="async">
+                <figcaption><b>Fig. 01</b><span>Абак — механическая память о разрядах. Передвижение бусины меняет значение числа без переписывания всех цифр. Фото: Aliva Sahoo · Wikimedia Commons · CC BY 4.0</span></figcaption>
+              </figure>
+            </div>
+          </div>
+        </section>
+
+        <!-- 02 -->
+        <section class="chapter" id="history">
+          <header class="chapter-head">
+            <span class="chapter-num">02</span>
+            <div>
+              <div class="kicker">История</div>
+              <h2>Системы счисления: от насечек до нуля</h2>
+              <p class="chapter-deck">Счёт возник раньше письменности. Люди считали насечки на кости, узлы на верёвках и камешки в лунках, а системы счисления рождались из торговли, земледелия, налогов и астрономии.</p>
+            </div>
+          </header>
+          <div class="chapter-grid">
+            <aside class="chapter-aside">
+              <strong>Хронология</strong>
+              <p>Даты приблизительные: разные культуры приходили к похожим идеям независимо.</p>
+              <p>Общая линия — от унарных меток к позиционному принципу и нулю как полноценной цифре.</p>
+            </aside>
+            <div class="chapter-body">
+              <div class="prose">
+                <p>Клинописные таблички Шумера, египетские иероглифы, римские цифры и индийский ноль — разные ответы на один вопрос: как записать количество так, чтобы его можно было передать другому человеку.</p>
+                <p>Древнейшие системы были непозиционными: значение символа не зависело от места. Позиционный принцип, при котором вес цифры определяется её позицией, стал важнейшим изобретением. Индийская десятичная система с нулём пришла через арабский мир в Европу и постепенно вытеснила счётные доски и римские цифры.</p>
+              </div>
+
+              <ol class="timeline">
+                <li><span class="timeline-date">Древнейшие эпохи</span><div><h3>Насечки и узлы</h3><p>Счётные метки на кости и дереве. Позже в Андах использовали кипу — верёвки с узлами.</p></div></li>
+                <li><span class="timeline-date">около 3000 г. до н. э.</span><div><h3>Шумер и клинопись</h3><p>Шестидесятеричная система Месопотамии оставила нам деление часа и круга на 60 частей.</p></div></li>
+                <li><span class="timeline-date">около 2000 г. до н. э.</span><div><h3>Египетский счёт</h3><p>Десятичная, но непозиционная запись: отдельные иероглифы для единиц, десятков, сотен и тысяч.</p></div></li>
+                <li><span class="timeline-date">Античность</span><div><h3>Римские цифры</h3><p>Символы I, V, X, L, C, D, M и правила сложения и вычитания. Нуля в этой системе нет.</p></div></li>
+                <li><span class="timeline-date">V–VII века</span><div><h3>Индийская позиционная система</h3><p>Идея разрядов и нуля как полноценной цифры. Через арабский мир она пришла в Европу.</p></div></li>
+                <li><span class="timeline-date">1679</span><div><h3>Двоичная арифметика Лейбница</h3><p>Готфрид Лейбниц описал счёт только двумя цифрами и увидел в нём философский смысл.</p></div></li>
+                <li><span class="timeline-date">1940-е</span><div><h3>Электронные компьютеры</h3><p>Двоичные состояния транзисторов и реле стали основой машинной арифметики и памяти.</p></div></li>
+                <li><span class="timeline-date">Сегодня</span><div><h3>Двоичный и шестнадцатеричный код</h3><p>Биты, байты, цвета, адреса памяти и сетевые протоколы — системы счисления внутри каждой цифровой вещи.</p></div></li>
+              </ol>
+
+              <figure class="editorial-figure">
+                <img src="assets/img/cuneiform.jpg" alt="Глиняная клинописная табличка" loading="lazy" decoding="async">
+                <figcaption><b>Fig. 02</b><span>Глиняная табличка с клинописью. Письменный счёт возник в Месопотамии около 3000 г. до н. э. · Wikimedia Commons · Public domain</span></figcaption>
+              </figure>
+
+              <div class="figure-pair">
+                <figure>
+                  <img src="assets/img/roman-clock.jpg" alt="Будильник с римскими цифрами на циферблате" loading="lazy" decoding="async">
+                  <figcaption>Римские цифры на циферблате: XII, III, VI, IX. Фото: Ales Krivec · CC0.</figcaption>
+                </figure>
+                <figure>
+                  <img src="assets/img/leibniz.jpg" alt="Рукопись Лейбница с таблицей двоичных чисел" loading="lazy" decoding="async">
+                  <figcaption>Рукопись Лейбница, 1697. Public domain.</figcaption>
+                </figure>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 03 -->
+        <section class="chapter" id="basics">
+          <header class="chapter-head">
+            <span class="chapter-num">03</span>
+            <div>
+              <div class="kicker">Теория</div>
+              <h2>Что такое система счисления</h2>
+              <p class="chapter-deck">Алфавит, основание и разряд — три понятия, без которых не работает ни одна запись числа.</p>
+            </div>
+          </header>
+          <div class="chapter-grid">
+            <aside class="chapter-aside">
+              <strong>Определение</strong>
+              <p>Система счисления — способ записи чисел с помощью ограниченного набора знаков и правил.</p>
+              <span class="aside-num">q</span>
+              <p>Основание показывает, во сколько раз вес соседнего левого разряда больше правого.</p>
+            </aside>
+            <div class="chapter-body">
+              <div class="prose">
+                <p><strong>Система счисления</strong> — это способ записи чисел с помощью ограниченного набора знаков и правил. Люди придумали разные системы: одни удобны для счёта на пальцах, другие — для работы компьютера.</p>
+                <p><strong>Алфавит системы счисления</strong> — набор цифр, которыми можно записывать числа. Например, у двоичной системы алфавит состоит всего из двух цифр: 0 и 1. Количество цифр в алфавите называется <strong>основанием системы счисления</strong>.</p>
+                <p>В системе с основанием q используются цифры от 0 до q − 1. У десятичной системы основание 10, у двоичной — 2, у восьмеричной — 8, у шестнадцатеричной — 16.</p>
+
+                <h3>Позиционные и непозиционные</h3>
+              </div>
+
+              <div class="compare-cols">
+                <div>
+                  <h4>Позиционная</h4>
+                  <p>Значение цифры зависит от её позиции. В числе 25 двойка означает 2 десятка, а в числе 52 — уже 5 десятков и 2 единицы.</p>
+                  <p class="mono">25 ≠ 52</p>
+                </div>
+                <div>
+                  <h4>Непозиционная</h4>
+                  <p>Значение символа не зависит от места. В римской записи X всегда означает десять, где бы он ни стоял. Правила вычитания (IV = 4, IX = 9) не делают систему позиционной.</p>
+                  <p class="mono">X = 10 всегда</p>
+                </div>
+              </div>
+
+              <div class="prose">
+                <div class="example">
+                  <div class="example-title">Пример с римскими цифрами</div>
+                  <p>MMXXVI = 1000 + 1000 + 10 + 10 + 5 + 1 = 2026. Каждый символ имеет фиксированное значение, а порядок важен только для правил сложения и вычитания.</p>
+                </div>
+
+                <h3>Разряды и развёрнутая форма</h3>
+                <p>В позиционной системе число можно представить как сумму произведений цифр на степени основания. Это называется <strong>развёрнутой формой записи</strong>.</p>
+                <div class="formula">A = a<sub>n</sub>·q<sup>n</sup> + a<sub>n−1</sub>·q<sup>n−1</sup> + … + a<sub>1</sub>·q<sup>1</sup> + a<sub>0</sub>·q<sup>0</sup></div>
+                <p>Здесь q — основание, a<sub>i</sub> — цифра разряда, а степень показывает номер разряда справа налево, начиная с нуля.</p>
+                <div class="example">
+                  <div class="example-title">Разберём число 425₁₀</div>
+                  <div class="formula">425<sub>10</sub> = 4·10<sup>2</sup> + 2·10<sup>1</sup> + 5·10<sup>0</sup> = 400 + 20 + 5 = <span class="res">425</span></div>
+                  <p>Справа находится разряд единиц (10⁰ = 1), затем десятков (10¹ = 10), затем сотен (10² = 100).</p>
+                </div>
+              </div>
+
+              <div class="place-strip" aria-label="Разряды числа 425">
+                <div><span>10² = 100</span><strong>4</strong><small>сотни</small></div>
+                <div><span>10¹ = 10</span><strong>2</strong><small>десятки</small></div>
+                <div><span>10⁰ = 1</span><strong>5</strong><small>единицы</small></div>
+              </div>
+
+              <div class="note">
+                <span class="note-title">Запомни</span>
+                <p>Основание q — это и количество цифр в алфавите, и «шаг» между весами соседних разрядов. В системе с основанием q используются цифры от 0 до q − 1.</p>
+              </div>
+
+              <figure class="editorial-figure">
+                <img src="assets/img/abacus-chinese.jpg" alt="Деревянный китайский абак с костяными бусинами" loading="lazy" decoding="async">
+                <figcaption><b>Fig. 03</b><span>Китайский абак: позиции разрядов закреплены в деревянной раме, а значение задаётся положением бусин. Фото: Shieldforyoureyes / Dave Fischer · CC BY-SA 3.0</span></figcaption>
+              </figure>
+            </div>
+          </div>
+        </section>
+
+        <!-- 04 -->
+        <section class="chapter" id="binary">
+          <header class="chapter-head">
+            <span class="chapter-num">04</span>
+            <div>
+              <div class="kicker">Основание 2</div>
+              <h2>Двоичная система</h2>
+              <p class="chapter-deck">Две цифры, которые лежат в основе процессоров, памяти и всей цифровой техники.</p>
+            </div>
+          </header>
+          <div class="chapter-grid">
+            <aside class="chapter-aside">
+              <strong>Алфавит</strong>
+              <p class="mono" style="font-size:1.2rem;color:var(--ink)">0 · 1</p>
+              <p>Каждый следующий разряд весит в два раза больше предыдущего.</p>
+              <p>8 разрядов = 256 комбинаций.</p>
+            </aside>
+            <div class="chapter-body">
+              <div class="prose">
+                <p>В двоичной системе всего две цифры: <strong>0</strong> и <strong>1</strong>. Этого достаточно, потому что любое целое число можно собрать из степеней двойки: 1, 2, 4, 8, 16, 32, 64, 128…</p>
+              </div>
+
+              <div class="power-strip" aria-label="Степени двойки от 0 до 7">
+                <div class="power-cell"><span>2⁰</span><strong>1</strong></div>
+                <div class="power-cell"><span>2¹</span><strong>2</strong></div>
+                <div class="power-cell"><span>2²</span><strong>4</strong></div>
+                <div class="power-cell"><span>2³</span><strong>8</strong></div>
+                <div class="power-cell"><span>2⁴</span><strong>16</strong></div>
+                <div class="power-cell"><span>2⁵</span><strong>32</strong></div>
+                <div class="power-cell"><span>2⁶</span><strong>64</strong></div>
+                <div class="power-cell"><span>2⁷</span><strong>128</strong></div>
+              </div>
+
+              <div class="prose">
+                <h3>Как перевести в десятичную</h3>
+                <p>Нужно умножить каждую цифру на степень двойки, соответствующую её позиции, и сложить результаты. Считать удобнее справа налево, начиная с 2⁰ = 1.</p>
+                <div class="example">
+                  <div class="example-title">1011₂ → десятичная</div>
+                  <div class="formula">1011<sub>2</sub> = 1·2<sup>3</sup> + 0·2<sup>2</sup> + 1·2<sup>1</sup> + 1·2<sup>0</sup> = 8 + 0 + 2 + 1 = <span class="res">11</span><sub>10</sub></div>
+                </div>
+                <div class="example">
+                  <div class="example-title">110101₂ → десятичная</div>
+                  <div class="formula">110101<sub>2</sub> = 32 + 16 + 0 + 4 + 0 + 1 = <span class="res">53</span><sub>10</sub></div>
+                </div>
+                <div class="note">
+                  <span class="note-title">Частая ошибка</span>
+                  <p>Не путайте количество цифр и значение числа. Запись 100₂ — это не сто, а четыре: 1·2² + 0·2¹ + 0·2⁰ = 4.</p>
+                </div>
+
+                <h3>Сколько чисел помещается в n разрядов</h3>
+                <p>Если у числа n двоичных разрядов, то с их помощью можно записать 2ⁿ разных комбинаций — от 0 до 2ⁿ − 1. Например, 8 разрядов дают 2⁸ = 256 значений: от 00000000₂ до 11111111₂ (255₁₀).</p>
+                <div class="formula">максимум = 2<sup>n</sup> − 1 · количество комбинаций = 2<sup>n</sup></div>
+              </div>
+
+              <div class="bit-grid" aria-label="Число 25 в восьми битах">
+                <span>0<small>128</small></span><span>0<small>64</small></span><span>0<small>32</small></span><span class="on">1<small>16</small></span><span class="on">1<small>8</small></span><span>0<small>4</small></span><span>0<small>2</small></span><span class="on">1<small>1</small></span>
+              </div>
+              <p class="mono" style="color:var(--muted)">00011001₂ = 16 + 8 + 1 = 25₁₀ · один байт</p>
+
+              <div class="prose">
+                <h3>Двоичная арифметика</h3>
+                <p>Двоичные вычисления устроены так же, как десятичные, только таблица сложения короче. Главное правило: <strong>1 + 1 = 10₂</strong>, то есть ноль в текущем разряде и перенос единицы в следующий.</p>
+              </div>
+
+              <div class="rules-list">
+                <div><span>0 + 0</span><b>0</b><em>ноль</em></div>
+                <div><span>0 + 1</span><b>1</b><em>единица</em></div>
+                <div><span>1 + 0</span><b>1</b><em>единица</em></div>
+                <div><span>1 + 1</span><b>10</b><em>0, перенос 1</em></div>
+                <div><span>1 + 1 + 1</span><b>11</b><em>1, перенос 1</em></div>
+              </div>
+
+              <div class="column-sum">
+                <div class="mono" style="margin-bottom:.4rem;color:var(--muted)">Сложение · 1011₂ + 1101₂</div>
+<pre>перенос   1111
+          1011
+        + 1101
+        ------
+         11000</pre>
+              </div>
+              <p class="mono" style="color:var(--muted)">11 + 13 = 24 · проверка: 16 + 8 = 24</p>
+
+              <div class="column-sum">
+                <div class="mono" style="margin-bottom:.4rem;color:var(--muted)">Вычитание · 1101₂ − 1011₂</div>
+<pre>  1101
+− 1011
+------
+  0010</pre>
+              </div>
+              <p>Если из 0 нужно вычесть 1, занимаем единицу у старшего разряда. Занятая единица превращается в 10₂, то есть в двойку: 10₂ − 1 = 1. Например, 1000₂ − 1₂ = 111₂.</p>
+
+              <div class="column-sum">
+                <div class="mono" style="margin-bottom:.4rem;color:var(--muted)">Умножение · 1011₂ × 101₂</div>
+<pre>      1011
+    ×  101
+    ------
+      1011
+     0000
+    1011
+    ------
+   110111</pre>
+              </div>
+              <p class="mono" style="color:var(--muted)">11 × 5 = 55 = 110111₂</p>
+
+              <details class="check">
+                <summary>Проверь себя: 1010₂ + 0110₂</summary>
+                <p>1010₂ = 10, 0110₂ = 6, значит сумма равна 16 = 10000₂. В столбик видно, как перенос проходит через все четыре разряда.</p>
+              </details>
+
+              <figure class="editorial-figure">
+                <img src="assets/img/eniac.jpg" alt="Электронная вычислительная машина ENIAC, 1946 год" loading="lazy" decoding="async">
+                <figcaption><b>Fig. 04</b><span>ENIAC, 1946 год: одна из первых электронных вычислительных машин общего назначения. Фото: U.S. Army · Wikimedia Commons · Public domain</span></figcaption>
+              </figure>
+            </div>
+          </div>
+        </section>
+
+        <!-- 05 -->
+        <section class="chapter" id="octal">
+          <header class="chapter-head">
+            <span class="chapter-num">05</span>
+            <div>
+              <div class="kicker">Основание 8</div>
+              <h2>Восьмеричная система</h2>
+              <p class="chapter-deck">Компактная запись двоичного кода: одна восьмеричная цифра заменяет три бита.</p>
+            </div>
+          </header>
+          <div class="chapter-grid">
+            <aside class="chapter-aside">
+              <strong>Алфавит</strong>
+              <p class="mono" style="font-size:1.1rem;color:var(--ink)">0 1 2 3 4 5 6 7</p>
+              <p>1 восьмеричная цифра = 3 двоичных разряда.</p>
+              <p>Используется в правах доступа Unix.</p>
+            </aside>
+            <div class="chapter-body">
+              <div class="prose">
+                <p>В восьмеричной системе восемь цифр: <strong>0, 1, 2, 3, 4, 5, 6, 7</strong>. Каждый разряд весит в 8 раз больше соседнего: 1, 8, 64, 512…</p>
+                <div class="example">
+                  <div class="example-title">257₈ → десятичная</div>
+                  <div class="formula">257<sub>8</sub> = 2·8<sup>2</sup> + 5·8<sup>1</sup> + 7·8<sup>0</sup> = 128 + 40 + 7 = <span class="res">175</span><sub>10</sub></div>
+                </div>
+                <div class="example">
+                  <div class="example-title">472₈ → десятичная</div>
+                  <div class="formula">472<sub>8</sub> = 4·64 + 7·8 + 2 = 256 + 56 + 2 = <span class="res">314</span><sub>10</sub></div>
+                </div>
+
+                <h3>Связь с двоичной системой</h3>
+                <p>Это главная причина, по которой восьмеричную систему используют. Каждая восьмеричная цифра заменяется ровно тремя двоичными битами — <strong>триадой</strong>. Восемь — это 2³, поэтому соответствие всегда точное.</p>
+              </div>
+
+              <div class="digit-grid" aria-label="Соответствие восьмеричных цифр триадам">
+                <span><b>0</b>000</span><span><b>1</b>001</span><span><b>2</b>010</span><span><b>3</b>011</span><span><b>4</b>100</span><span><b>5</b>101</span><span><b>6</b>110</span><span><b>7</b>111</span>
+              </div>
+
+              <div class="prose">
+                <div class="example">
+                  <div class="example-title">735₈ → двоичная</div>
+                  <p>Заменяем каждую цифру триадой: 7 → 111, 3 → 011, 5 → 101. Получаем <span class="math">111011101₂</span>. Ведущий ноль в триаде сохраняем, чтобы не сбить разряды.</p>
+                </div>
+                <div class="example">
+                  <div class="example-title">1101010₂ → восьмеричная</div>
+                  <p>Делим двоичную запись на тройки справа налево: 1 | 101 | 010. Крайнюю левую группу дополняем нулями: 001 | 101 | 010. Получаем <span class="math">152₈</span>.</p>
+                </div>
+                <div class="note">
+                  <span class="note-title">Запомни</span>
+                  <p>1 восьмеричная цифра = 3 двоичных разряда (триада). Перевод в обе стороны выполняется без деления — простой заменой групп.</p>
+                </div>
+              </div>
+
+              <figure class="editorial-figure">
+                <img src="assets/img/punchcard.jpg" alt="Колода перфокарт раннего компьютера" loading="lazy" decoding="async">
+                <figcaption><b>Fig. 05</b><span>Перфокарты ранних вычислительных машин: позиции отверстий кодировали данные и команды. Фото: ArnoldReinhold · Wikimedia Commons · CC BY-SA 3.0</span></figcaption>
+              </figure>
+            </div>
+          </div>
+        </section>
+
+        <!-- 06 -->
+        <section class="chapter" id="decimal">
+          <header class="chapter-head">
+            <span class="chapter-num">06</span>
+            <div>
+              <div class="kicker">Основание 10</div>
+              <h2>Десятичная система</h2>
+              <p class="chapter-deck">Привычные десять цифр и универсальный алгоритм перевода делением.</p>
+            </div>
+          </header>
+          <div class="chapter-grid">
+            <aside class="chapter-aside">
+              <strong>Алгоритм</strong>
+              <p>Делим на основание, записываем остатки, читаем снизу вверх.</p>
+              <p>Первый остаток — младшая цифра.</p>
+            </aside>
+            <div class="chapter-body">
+              <div class="prose">
+                <p>Десятичная система использует десять цифр: <strong>0–9</strong>. Каждый разряд весит в 10 раз больше соседнего: единицы, десятки, сотни, тысячи. Именно поэтому число 425 читается как «четыре сотни, два десятка, пять единиц».</p>
+                <p>Чтобы перевести целое десятичное число в систему с основанием q, нужно последовательно делить его на q и запоминать остатки. Деление продолжается, пока частное не станет равно нулю.</p>
+                <ol>
+                  <li>Делим число на q <strong>нацело</strong> и записываем остаток.</li>
+                  <li>Полученное частное снова делим на q, снова записываем остаток.</li>
+                  <li>Повторяем, пока частное не станет нулём.</li>
+                  <li>Выписываем остатки <strong>снизу вверх</strong> — это и есть число в новой системе.</li>
+                </ol>
+                <p>Первый остаток — это последняя цифра числа, то есть разряд единиц. Ведь мы сразу выяснили, сколько единиц «не поместилось» в целое число групп по q. Следующий остаток — разряд q¹, затем q² и так далее. Поэтому последний полученный остаток — самая старшая цифра.</p>
+              </div>
+
+              <div class="note">
+                <span class="note-title">Почему снизу вверх</span>
+                <p>Деление идёт от младших разрядов к старшим. Первый остаток — младшая цифра, последний — старшая.</p>
+              </div>
+
+              <div class="example">
+                <div class="example-title">25₁₀ → двоичная</div>
+                <div class="division-trace">
+                  <div class="division-line"><span>25</span><span>÷ 2</span><span>= 12</span><span class="rem">ост. 1</span></div>
+                  <div class="division-line"><span>12</span><span>÷ 2</span><span>= 6</span><span class="rem">ост. 0</span></div>
+                  <div class="division-line"><span>6</span><span>÷ 2</span><span>= 3</span><span class="rem">ост. 0</span></div>
+                  <div class="division-line"><span>3</span><span>÷ 2</span><span>= 1</span><span class="rem">ост. 1</span></div>
+                  <div class="division-line"><span>1</span><span>÷ 2</span><span>= 0</span><span class="rem">ост. 1</span></div>
+                </div>
+                <div class="division-result">Снизу вверх: <b>11001₂</b> · проверка: 16 + 8 + 1 = 25</div>
+              </div>
+
+              <div class="example">
+                <div class="example-title">175₁₀ → восьмеричная</div>
+                <div class="division-trace">
+                  <div class="division-line"><span>175</span><span>÷ 8</span><span>= 21</span><span class="rem">ост. 7</span></div>
+                  <div class="division-line"><span>21</span><span>÷ 8</span><span>= 2</span><span class="rem">ост. 5</span></div>
+                  <div class="division-line"><span>2</span><span>÷ 8</span><span>= 0</span><span class="rem">ост. 2</span></div>
+                </div>
+                <div class="division-result">Снизу вверх: <b>257₈</b> · проверка: 2·64 + 5·8 + 7 = 175</div>
+              </div>
+
+              <div class="example">
+                <div class="example-title">2026₁₀ → шестнадцатеричная</div>
+                <div class="division-trace">
+                  <div class="division-line"><span>2026</span><span>÷ 16</span><span>= 126</span><span class="rem">ост. 10 (A)</span></div>
+                  <div class="division-line"><span>126</span><span>÷ 16</span><span>= 7</span><span class="rem">ост. 14 (E)</span></div>
+                  <div class="division-line"><span>7</span><span>÷ 16</span><span>= 0</span><span class="rem">ост. 7</span></div>
+                </div>
+                <div class="division-result">Снизу вверх: <b>7EA₁₆</b> · проверка: 7·256 + 14·16 + 10 = 2026</div>
+              </div>
+
+              <div class="prose">
+                <p>Обратный перевод — из любой системы в десятичную — выполняется разложением по степеням основания: <span class="math">257₈ = 2·64 + 5·8 + 7 = 175₁₀</span>. Если нужно перейти из одной недесятичной системы в другую, удобно сделать это через десятичную.</p>
+                <p>В повседневной жизни десятичная система остаётся основной: цены, время, расстояния и оценки записываются в ней. Но внутри компьютера те же числа хранятся в двоичном виде.</p>
+              </div>
+
+              <figure class="editorial-figure">
+                <img src="assets/img/arithmometer.jpg" alt="Механический арифмометр Brunsviga" loading="lazy" decoding="async">
+                <figcaption><b>Fig. 06</b><span>Механический арифмометр Brunsviga: автоматизация десятичных вычислений до электронной эпохи. Фото: CEphoto, Uwe Aranas · CC BY-SA 3.0</span></figcaption>
+              </figure>
+            </div>
+          </div>
+        </section>
+
+        <!-- 07 -->
+        <section class="chapter" id="hex">
+          <header class="chapter-head">
+            <span class="chapter-num">07</span>
+            <div>
+              <div class="kicker">Основание 16</div>
+              <h2>Шестнадцатеричная система</h2>
+              <p class="chapter-deck">Шестнадцать символов, ставших языком цветов, адресов памяти и отладки программ.</p>
+            </div>
+          </header>
+          <div class="chapter-grid">
+            <aside class="chapter-aside">
+              <strong>Алфавит</strong>
+              <p class="mono" style="font-size:1.1rem;color:var(--ink)">0–9 · A–F</p>
+              <p>A = 10, B = 11, C = 12, D = 13, E = 14, F = 15.</p>
+              <p>Две hex-цифры = один байт.</p>
+            </aside>
+            <div class="chapter-body">
+              <div class="prose">
+                <p>Здесь цифр не хватает, поэтому после 9 используются латинские буквы. Всего 16 символов: <strong>0–9 и A, B, C, D, E, F</strong>.</p>
+              </div>
+
+              <div class="digit-grid" aria-label="Значения шестнадцатеричных цифр">
+                <span><b>0</b>0</span><span><b>1</b>1</span><span><b>2</b>2</span><span><b>3</b>3</span><span><b>4</b>4</span><span><b>5</b>5</span><span><b>6</b>6</span><span><b>7</b>7</span>
+                <span><b>8</b>8</span><span><b>9</b>9</span><span><b>A</b>10</span><span><b>B</b>11</span><span><b>C</b>12</span><span><b>D</b>13</span><span><b>E</b>14</span><span><b>F</b>15</span>
+              </div>
+
+              <div class="prose">
+                <div class="example">
+                  <div class="example-title">2F₁₆ → десятичная</div>
+                  <div class="formula">2F<sub>16</sub> = 2·16<sup>1</sup> + 15·16<sup>0</sup> = 32 + 15 = <span class="res">47</span><sub>10</sub></div>
+                </div>
+                <div class="example">
+                  <div class="example-title">1A3₁₆ → десятичная</div>
+                  <div class="formula">1A3<sub>16</sub> = 1·256 + 10·16 + 3 = 256 + 160 + 3 = <span class="res">419</span><sub>10</sub></div>
+                </div>
+
+                <h3>Связь с двоичной системой</h3>
+                <p>Одна шестнадцатеричная цифра — это ровно <strong>четыре бита</strong>, то есть <strong>тетрада</strong>. 16 = 2⁴, поэтому перевод снова выполняется заменой групп, без арифметики.</p>
+              </div>
+
+              <div class="compare-cols">
+                <div>
+                  <h4>AF₁₆ → двоичная</h4>
+                  <p>A = 1010, F = 1111. Получаем <span class="math">10101111₂</span>. Проверка: 128 + 32 + 8 + 4 + 2 + 1 = 175.</p>
+                </div>
+                <div>
+                  <h4>11110110₂ → hex</h4>
+                  <p>Делим на тетрады: 1111 | 0110. Это F | 6, то есть <span class="math">F6₁₆</span>. Проверка: 15·16 + 6 = 246.</p>
+                </div>
+              </div>
+
+              <div class="note blue">
+                <span class="note-title">Почему hex так популярен</span>
+                <p>Один байт — это 8 бит, то есть ровно две шестнадцатеричные цифры. Поэтому байт удобно записывать как <span class="math">FF₁₆</span> или <span class="math">7E₁₆</span>. Максимум для байта — FF₁₆ = 255₁₀.</p>
+              </div>
+
+              <div class="example">
+                <div class="example-title">Цвет #7C3AED</div>
+                <p>Код цвета состоит из трёх байтов: <span class="math">7C₁₆ = 124</span> (красный), <span class="math">3A₁₆ = 58</span> (зелёный), <span class="math">ED₁₆ = 237</span> (синий). Получается оттенок rgb(124, 58, 237).</p>
+              </div>
+
+              <div class="note">
+                <span class="note-title">Запомни</span>
+                <p>1 шестнадцатеричная цифра = 4 двоичных разряда (тетрада). Буквы A–F означают числа 10–15, а не «буквенные» значения.</p>
+              </div>
+
+              <figure class="editorial-figure">
+                <img src="assets/img/microchip.jpg" alt="Кристалл микросхемы крупным планом" loading="lazy" decoding="async">
+                <figcaption><b>Fig. 07</b><span>Кристалл микросхемы C1702A: миллионы логических элементов, работающих с двоичными сигналами. Фото: Mister rf · Wikimedia Commons · CC BY-SA 4.0</span></figcaption>
+              </figure>
+            </div>
+          </div>
+        </section>
+
+        <!-- 08 -->
+        <section class="chapter" id="comparison">
+          <header class="chapter-head">
+            <span class="chapter-num">08</span>
+            <div>
+              <div class="kicker">Сводка</div>
+              <h2>Сравнительная таблица</h2>
+              <p class="chapter-deck">Одна таблица вместо четырёх. Числа от 0 до 15 и контрольное число 25 — в десятичной, двоичной, восьмеричной и шестнадцатеричной записи.</p>
+            </div>
+          </header>
+          <div class="chapter-grid">
+            <aside class="chapter-aside">
+              <strong>Как читать</strong>
+              <p>Столбцы — основания 10, 2, 8 и 16. Строки — одна и та же величина в четырёх записях.</p>
+              <p>Обратите внимание: чем больше основание, тем короче запись.</p>
+            </aside>
+            <div class="chapter-body">
+              <div class="prose">
+                <p>Сравнение помогает увидеть закономерность: двоичная запись самая длинная, шестнадцатеричная — самая короткая. При этом все четыре столбца описывают одни и те же числа.</p>
+                <p>Связь между системами не случайна: 8 = 2³, а 16 = 2⁴. Поэтому восьмеричная и шестнадцатеричная записи — это просто укрупнённые группы двоичных разрядов.</p>
+              </div>
+
+              <figure class="editorial-figure">
+                <img src="assets/img/leibniz-1703.png" alt="Таблица двоичных чисел из публикации Лейбница 1703 года" loading="lazy" decoding="async">
+                <figcaption><b>Fig. 08</b><span>Таблица двоичных чисел из публикации Готфрида Лейбница, 1703 год. · Wikimedia Commons · Public domain</span></figcaption>
+              </figure>
+
+              <div class="compare-wrap">
+                <table class="compare-table" id="comparisonTable">
+                  <caption>Числа 0–15 и контрольное 25 в четырёх системах счисления</caption>
+                  <thead>
+                    <tr><th>10-я</th><th>2-я</th><th>8-я</th><th>16-я</th></tr>
+                  </thead>
+                  <tbody><!-- заполняется из base-core.js --></tbody>
+                </table>
+              </div>
+              <p class="table-note">Строка 25 выделена: 25₁₀ = 11001₂ = 31₈ = 19₁₆. Именно это число используется в примерах на главной странице и в калькуляторе.</p>
+
+              <div class="note">
+                <span class="note-title">Правило перехода</span>
+                <p>Из двоичной в восьмеричную — группируем по 3 бита справа налево. В шестнадцатеричную — по 4 бита. Недостающие разряды слева дополняем нулями.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 09 -->
+        <section class="chapter" id="application">
+          <header class="chapter-head">
+            <span class="chapter-num">09</span>
+            <div>
+              <div class="kicker">Цифровая техника</div>
+              <h2>Применение в информатике</h2>
+              <p class="chapter-deck">Почему компьютер выбрал двоичную систему и как биты превращаются в текст, цвета и команды.</p>
+            </div>
+          </header>
+          <div class="chapter-grid">
+            <aside class="chapter-aside">
+              <strong>Ключевые числа</strong>
+              <p><span class="mono">1 байт = 8 бит</span></p>
+              <p><span class="mono">2⁸ = 256</span></p>
+              <p><span class="mono">FF₁₆ = 255₁₀</span></p>
+              <p>Две hex-цифры = один байт.</p>
+            </aside>
+            <div class="chapter-body">
+              <div class="prose">
+                <p>Компьютер — это электронное устройство, которому нужно надёжно различать состояния. Проще всего иметь два устойчивых состояния: <strong>есть напряжение / нет напряжения</strong>, транзистор открыт / закрыт, участок памяти намагничен / не намагничен. Два состояния естественно кодируются цифрами 0 и 1.</p>
+                <p>Кроме того, двоичная система напрямую связана с алгеброй логики: операции И, ИЛИ, НЕ реализуются простыми логическими элементами. А ещё двоичные сигналы устойчивее к помехам: небольшое отклонение напряжения не превратит 0 в 1, если порог срабатывания выбран правильно.</p>
+                <div class="note">
+                  <span class="note-title">Интересно</span>
+                  <p>В первых компьютерах пытались использовать десятичную систему, но схемы получались сложнее и капризнее. Двоичная оказалась и проще, и надёжнее.</p>
+                </div>
+
+                <h3>Бит и байт</h3>
+                <p><strong>Бит</strong> (binary digit) — минимальная единица информации. Один бит хранит одно из двух значений: 0 или 1. <strong>Байт</strong> — это 8 бит. Один байт может принимать 2⁸ = 256 значений: от 0 до 255.</p>
+              </div>
+
+              <div class="unit-list">
+                <div><span>1 байт</span><b>8 бит</b><em>один символ ASCII</em></div>
+                <div><span>1 КиБ</span><b>1024 байта</b><em>небольшой текстовый файл</em></div>
+                <div><span>1 МиБ</span><b>1024 КиБ</b><em>фотография невысокого качества</em></div>
+                <div><span>1 ГиБ</span><b>1024 МиБ</b><em>фильм в среднем качестве</em></div>
+                <div><span>1 ТиБ</span><b>1024 ГиБ</b><em>большой архив данных</em></div>
+              </div>
+              <p class="table-note">В обиходе «килобайт» часто означают 1024 байта, но по стандарту МЭК для 1024 используют «кибибайт» (КиБ), а «килобайт» (КБ) — это 1000 байт.</p>
+
+              <div class="prose">
+                <h3>Как хранится информация</h3>
+                <p>Любые данные — текст, картинка, звук, видео — в памяти компьютера превращаются в последовательность нулей и единиц. Например, заглавная латинская буква <strong>A</strong> в кодировке ASCII имеет код 65, то есть <span class="math">01000001₂</span> или <span class="math">41₁₆</span>.</p>
+              </div>
+
+              <div class="example">
+                <div class="example-title">Три примера из реальной техники</div>
+                <ul>
+                  <li><strong>Цвет пикселя.</strong> Код #FF0000 означает красный канал 255, зелёный 0, синий 0. Каждый канал — один байт, всего 3 байта на пиксель.</li>
+                  <li><strong>Права доступа в Unix.</strong> Команда chmod 755 задаёт права в восьмеричной системе: 7 = 111₂ (чтение, запись, выполнение для владельца), 5 = 101₂ (чтение и выполнение для остальных).</li>
+                  <li><strong>Адрес в памяти.</strong> Адреса и дампы памяти часто печатают в шестнадцатеричном виде: 0x7FFE, 0x00A3. Так короче и удобнее, чем длинная двоичная строка.</li>
+                </ul>
+              </div>
+
+              <div class="prose">
+                <h3>Где ещё применяются разные основания</h3>
+                <ul>
+                  <li><strong>Шестнадцатеричная:</strong> HTML-цвета (#7C3AED), адреса IPv6, MAC-адреса, коды ошибок, просмотр файлов в hex-редакторе, Unicode-коды символов (U+1F600).</li>
+                  <li><strong>Восьмеричная:</strong> права доступа в Linux/Unix, исторические системы команд, компактная запись двоичных данных в некоторых языках программирования.</li>
+                  <li><strong>Двоичная:</strong> процессоры, регистры, битовые маски, флаги, шифрование, сжатие данных.</li>
+                </ul>
+                <div class="note">
+                  <span class="note-title">Запомни</span>
+                  <p>1 байт = 8 бит = 256 значений. Две шестнадцатеричные цифры — это ровно один байт. Одна восьмеричная цифра — три бита, одна шестнадцатеричная — четыре.</p>
+                </div>
+              </div>
+
+              <figure class="editorial-figure">
+                <img src="assets/img/code-clean.jpg" alt="Фрагмент исходного кода программы на экране" loading="lazy" decoding="async">
+                <figcaption><b>Fig. 09</b><span>Шестнадцатеричные значения постоянно встречаются в коде, цветах и адресах. Фото: Slashme · Wikimedia Commons · CC0</span></figcaption>
+              </figure>
+            </div>
+          </div>
+        </section>
+
+        <!-- 10 -->
+        <section class="chapter" id="conclusion">
+          <header class="chapter-head">
+            <span class="chapter-num">10</span>
+            <div>
+              <div class="kicker">Заключение</div>
+              <h2>Язык, на котором считает машина</h2>
+              <p class="chapter-deck">Системы счисления — не набор трюков, а способ договориться о записи количества. Двоичная система стала языком техники, а восьмеричная и шестнадцатеричная — удобной стенографией для человека.</p>
+            </div>
+          </header>
+          <div class="chapter-grid">
+            <aside class="chapter-aside">
+              <strong>Итог</strong>
+              <p>Одна величина — четыре записи. Понимание перехода между ними связывает математику, историю и информатику.</p>
+            </aside>
+            <div class="chapter-body">
+              <div class="prose">
+                <p>Мы прошли путь от насечек на кости до двоичных регистров. Убедились, что основание системы — это количество цифр в алфавите и одновременно шаг между весами разрядов. Научились переводить числа разложением по степеням и делением с остатками.</p>
+                <p>Двоичная система не «лучше» десятичной — она удобнее для электроники. Восьмеричная и шестнадцатеричная не заменяют её, а делают запись компактной. Именно поэтому программист видит в памяти не длинную строку нулей и единиц, а короткий hex-код.</p>
+                <p>Главный вывод: система счисления — это инструмент. Чем лучше мы понимаем её правила, тем меньше ошибок делаем при переводе, записи цветов, чтении адресов и работе с данными.</p>
+              </div>
+
+              <div class="conclusion">
+                <div class="kicker">Проверить на практике</div>
+                <h2>Переведите своё число</h2>
+                <p>Калькулятор покажет результат и объяснит каждый шаг: деление, разложение по степеням, триады и тетрады. Генератор таблиц истинности помогает разобраться в логике, на которой построены процессоры.</p>
+                <div class="cta-actions" style="display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.2rem">
+                  <a class="btn" href="calculator.html">Открыть калькулятор <span aria-hidden="true">→</span></a>
+                  <a class="btn" href="test.html">Пройти тест</a>
+                  <a class="btn" href="sources.html">Источники</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-top">
+        <div>
+          <div class="footer-kicker">Учебный проект · информатика · 8В · 2026</div>
+          <p class="footer-big"><span>Системы</span><span>счисления</span></p>
+        </div>
+        <div class="footer-cols">
+          <div class="footer-col">
+            <h4>Разделы</h4>
+            <ul>
+              <li><a href="index.html">Главная</a></li>
+              <li><a href="calculator.html">Калькулятор</a></li>
+              <li><a href="truth-table.html">Таблицы истинности</a></li>
+              <li><a href="test.html">Итоговый тест</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Реферат</h4>
+            <ul>
+              <li><a href="#history">История счёта</a></li>
+              <li><a href="#comparison">Сравнительная таблица</a></li>
+              <li><a href="#application">Применение</a></li>
+              <li><a href="sources.html">Источники</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span><strong>Учебный проект · 8В · Иван Демидов</strong></span>
+        <span>Все вычисления выполняются в браузере · © 2026</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/base-core.js"></script>
+  <script src="assets/js/comparison.js"></script>
+  <script src="assets/js/site.js"></script>
+</body>
+</html>

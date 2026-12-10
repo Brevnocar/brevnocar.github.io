@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Итоговый тест по системам счисления для 8 класса: 10 вопросов с проверкой ответов, объяснениями и результатом.">
+  <meta name="theme-color" content="#f2efe6">
+  <title>Итоговый тест — Системы счисления</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230c0c0c'/%3E%3Ctext x='32' y='44' font-family='Arial Narrow,Arial' font-size='30' font-weight='700' fill='%23f2efe6' text-anchor='middle'%3E01%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/editorial.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body class="theme-editorial">
+  <a class="skip-link" href="#main">Перейти к содержанию</a>
+
+  <header class="site-header">
+    <div class="masthead">
+      <a class="brand" href="index.html" aria-label="Системы счисления — на главную">
+        <span class="brand-no">01</span>
+        <span class="brand-title"><span>Системы</span><span>счисления</span></span>
+      </a>
+      <nav class="site-nav" aria-label="Основная навигация">
+        <a href="index.html">Главная</a>
+        <a href="theory.html">Реферат</a>
+        <a href="calculator.html">Калькулятор</a>
+        <a href="truth-table.html">Таблицы истинности</a>
+        <a href="test.html" class="is-active">Тест</a>
+        <a href="sources.html">Источники</a>
+      </nav>
+      <a class="header-cta" href="theory.html">Повторить теорию ↗</a>
+      <button class="nav-toggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobileMenu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <div class="mobile-menu" id="mobileMenu">
+      <ul>
+        <li><a href="index.html">Главная <span aria-hidden="true">↗</span></a></li>
+        <li><a href="theory.html">Реферат <span aria-hidden="true">↗</span></a></li>
+        <li><a href="calculator.html">Калькулятор <span aria-hidden="true">↗</span></a></li>
+        <li><a href="truth-table.html">Таблицы истинности <span aria-hidden="true">↗</span></a></li>
+        <li><a href="test.html" class="is-active">Тест <span aria-hidden="true">↗</span></a></li>
+        <li><a href="sources.html">Источники <span aria-hidden="true">↗</span></a></li>
+      </ul>
+      <a class="btn btn-primary btn-block" href="theory.html">Повторить теорию</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="tool-hero">
+      <div class="wrap">
+        <div class="meta-row">
+          <span>Проверка знаний · проект 01</span>
+          <span>10 вопросов · примерно 5 минут</span>
+          <span>Демидов Иван · 8В</span>
+        </div>
+        <div class="kicker">Итоговая работа</div>
+        <h1>Итоговый <em>тест</em></h1>
+        <p class="lead">10 вопросов по всей теме: определения, перевод чисел, двоичная арифметика, биты и таблицы истинности. После проверки вы увидите результат и объяснение к каждому ответу.</p>
+      </div>
+    </section>
+
+    <section class="quiz-page">
+      <div class="wrap">
+        <div class="panel quiz-intro reveal">
+          <div>
+            <h2 style="font-size:1.15rem; margin-bottom:.25rem">Как проходит тест</h2>
+            <p class="muted" style="font-size:.88rem; margin:0">Выберите один вариант в каждом вопросе. Проверка откроется, когда будут отмечены все 10 ответов. Пересдать тест можно любое количество раз.</p>
+          </div>
+          <div class="quiz-progress" aria-live="polite">
+            <span id="answeredCount">0 из 10</span>
+            <div class="quiz-progress-track"><div class="quiz-progress-fill" id="quizProgressFill"></div></div>
+          </div>
+        </div>
+
+        <div class="alert mt-3" id="quizError" role="alert" hidden></div>
+
+        <form class="quiz-form mt-3" id="quizForm" novalidate>
+          <!-- 1 -->
+          <div class="question-card" data-correct="1" aria-labelledby="q1title">
+            <div class="q-title" id="q1title"><span class="q-num">01</span><span>Какая система счисления называется позиционной?</span></div>
+            <div class="options">
+              <label class="option"><input type="radio" name="q1" value="0"><span class="option-key">А</span><span class="option-text">Та, в которой цифры никогда не повторяются</span></label>
+              <label class="option"><input type="radio" name="q1" value="1"><span class="option-key">Б</span><span class="option-text">Та, в которой значение цифры зависит от её позиции в записи числа</span></label>
+              <label class="option"><input type="radio" name="q1" value="2"><span class="option-key">В</span><span class="option-text">Та, в которой используется ровно десять цифр</span></label>
+              <label class="option"><input type="radio" name="q1" value="3"><span class="option-key">Г</span><span class="option-text">Та, в которой числа записываются только буквами</span></label>
+            </div>
+            <div class="q-explanation" hidden>В позиционной системе «вес» цифры определяется её разрядом: в числе 25 двойка означает 2 десятка, а в числе 52 — уже 5 десятков. Десятичная, двоичная, восьмеричная и шестнадцатеричная системы — позиционные. Римская — непозиционная.</div>
+          </div>
+
+          <!-- 2 -->
+          <div class="question-card" data-correct="2" aria-labelledby="q2title">
+            <div class="q-title" id="q2title"><span class="q-num">02</span><span>Чему равно число 1011₂ в десятичной системе?</span></div>
+            <div class="options">
+              <label class="option"><input type="radio" name="q2" value="0"><span class="option-key">А</span><span class="option-text">9</span></label>
+              <label class="option"><input type="radio" name="q2" value="1"><span class="option-key">Б</span><span class="option-text">13</span></label>
+              <label class="option"><input type="radio" name="q2" value="2"><span class="option-key">В</span><span class="option-text">11</span></label>
+              <label class="option"><input type="radio" name="q2" value="3"><span class="option-key">Г</span><span class="option-text">7</span></label>
+            </div>
+            <div class="q-explanation" hidden>Раскладываем по степеням двойки: 1·2³ + 0·2² + 1·2¹ + 1·2⁰ = 8 + 0 + 2 + 1 = 11. Значит, 1011₂ = 11₁₀.</div>
+          </div>
+
+          <!-- 3 -->
+          <div class="question-card" data-correct="0" aria-labelledby="q3title">
+            <div class="q-title" id="q3title"><span class="q-num">03</span><span>Как записать число 25₁₀ в двоичной системе?</span></div>
+            <div class="options">
+              <label class="option"><input type="radio" name="q3" value="0"><span class="option-key">А</span><span class="option-text">11001₂</span></label>
+              <label class="option"><input type="radio" name="q3" value="1"><span class="option-key">Б</span><span class="option-text">1101₂</span></label>
+              <label class="option"><input type="radio" name="q3" value="2"><span class="option-key">В</span><span class="option-text">10011₂</span></label>
+              <label class="option"><input type="radio" name="q3" value="3"><span class="option-key">Г</span><span class="option-text">10101₂</span></label>
+            </div>
+            <div class="q-explanation" hidden>25 = 16 + 8 + 1 = 1·2⁴ + 1·2³ + 0·2² + 0·2¹ + 1·2⁰. Получаем 11001₂. Проверка: 16 + 8 + 1 = 25.</div>
+          </div>
+
+          <!-- 4 -->
+          <div class="question-card" data-correct="3" aria-labelledby="q4title">
+            <div class="q-title" id="q4title"><span class="q-num">04</span><span>Чему равно число 2F₁₆ в десятичной системе?</span></div>
+            <div class="options">
+              <label class="option"><input type="radio" name="q4" value="0"><span class="option-key">А</span><span class="option-text">31</span></label>
+              <label class="option"><input type="radio" name="q4" value="1"><span class="option-key">Б</span><span class="option-text">45</span></label>
+              <label class="option"><input type="radio" name="q4" value="2"><span class="option-key">В</span><span class="option-text">215</span></label>
+              <label class="option"><input type="radio" name="q4" value="3"><span class="option-key">Г</span><span class="option-text">47</span></label>
+            </div>
+            <div class="q-explanation" hidden>Буква F в шестнадцатеричной системе означает 15. Поэтому 2F₁₆ = 2·16 + 15 = 32 + 15 = 47₁₀.</div>
+          </div>
+
+          <!-- 5 -->
+          <div class="question-card" data-correct="1" aria-labelledby="q5title">
+            <div class="q-title" id="q5title"><span class="q-num">05</span><span>Сколько бит содержится в одном байте?</span></div>
+            <div class="options">
+              <label class="option"><input type="radio" name="q5" value="0"><span class="option-key">А</span><span class="option-text">4</span></label>
+              <label class="option"><input type="radio" name="q5" value="1"><span class="option-key">Б</span><span class="option-text">8</span></label>
+              <label class="option"><input type="radio" name="q5" value="2"><span class="option-key">В</span><span class="option-text">16</span></label>
+              <label class="option"><input type="radio" name="q5" value="3"><span class="option-key">Г</span><span class="option-text">1024</span></label>
+            </div>
+            <div class="q-explanation" hidden>1 байт = 8 бит. Такой байт хранит 2⁸ = 256 различных значений — от 0 до 255. Число 1024 — это количество байт в кибибайте, а не бит в байте.</div>
+          </div>
+
+          <!-- 6 -->
+          <div class="question-card" data-correct="2" aria-labelledby="q6title">
+            <div class="q-title" id="q6title"><span class="q-num">06</span><span>Чему равно логическое выражение A ∧ 1?</span></div>
+            <div class="options">
+              <label class="option"><input type="radio" name="q6" value="0"><span class="option-key">А</span><span class="option-text">0</span></label>
+              <label class="option"><input type="radio" name="q6" value="1"><span class="option-key">Б</span><span class="option-text">1</span></label>
+              <label class="option"><input type="radio" name="q6" value="2"><span class="option-key">В</span><span class="option-text">A</span></label>
+              <label class="option"><input type="radio" name="q6" value="3"><span class="option-key">Г</span><span class="option-text"><span class="math" aria-label="не A"><span class="math-neg">A</span></span></span></label>
+            </div>
+            <div class="q-explanation" hidden>Конъюнкция с истиной не меняет значение: A ∧ 1 = A. Если A = 0, получаем 0; если A = 1, получаем 1. А вот A ∧ 0 всегда равно 0.</div>
+          </div>
+
+          <!-- 7 -->
+          <div class="question-card" data-correct="0" aria-labelledby="q7title">
+            <div class="q-title" id="q7title"><span class="q-num">07</span><span>Чему равно выражение A ∨ <span class="math" aria-label="не A"><span class="math-neg">A</span></span>?</span></div>
+            <div class="options">
+              <label class="option"><input type="radio" name="q7" value="0"><span class="option-key">А</span><span class="option-text">1 — истина при любом A</span></label>
+              <label class="option"><input type="radio" name="q7" value="1"><span class="option-key">Б</span><span class="option-text">0 — ложь при любом A</span></label>
+              <label class="option"><input type="radio" name="q7" value="2"><span class="option-key">В</span><span class="option-text">A</span></label>
+              <label class="option"><input type="radio" name="q7" value="3"><span class="option-key">Г</span><span class="option-text"><span class="math" aria-label="не A"><span class="math-neg">A</span></span></span></label>
+            </div>
+            <div class="q-explanation" hidden>Это закон исключённого третьего: высказывание либо истинно, либо ложно, третьего не дано. Поэтому A ∨ <span class="math" aria-label="не A"><span class="math-neg">A</span></span> всегда истинно, то есть равно 1.</div>
+          </div>
+
+          <!-- 8 -->
+          <div class="question-card" data-correct="3" aria-labelledby="q8title">
+            <div class="q-title" id="q8title"><span class="q-num">08</span><span>Сколько строк будет в таблице истинности для четырёх переменных?</span></div>
+            <div class="options">
+              <label class="option"><input type="radio" name="q8" value="0"><span class="option-key">А</span><span class="option-text">8</span></label>
+              <label class="option"><input type="radio" name="q8" value="1"><span class="option-key">Б</span><span class="option-text">4</span></label>
+              <label class="option"><input type="radio" name="q8" value="2"><span class="option-key">В</span><span class="option-text">32</span></label>
+              <label class="option"><input type="radio" name="q8" value="3"><span class="option-key">Г</span><span class="option-text">16</span></label>
+            </div>
+            <div class="q-explanation" hidden>Количество строк равно 2ⁿ, где n — число переменных. Для четырёх переменных: 2⁴ = 16 строк. Строка заголовка в это число не входит.</div>
+          </div>
+
+          <!-- 9 -->
+          <div class="question-card" data-correct="1" aria-labelledby="q9title">
+            <div class="q-title" id="q9title"><span class="q-num">09</span><span>Чему равна сумма 1011₂ + 1101₂?</span></div>
+            <div class="options">
+              <label class="option"><input type="radio" name="q9" value="0"><span class="option-key">А</span><span class="option-text">10110₂</span></label>
+              <label class="option"><input type="radio" name="q9" value="1"><span class="option-key">Б</span><span class="option-text">11000₂</span></label>
+              <label class="option"><input type="radio" name="q9" value="2"><span class="option-key">В</span><span class="option-text">11010₂</span></label>
+              <label class="option"><input type="radio" name="q9" value="3"><span class="option-key">Г</span><span class="option-text">10010₂</span></label>
+            </div>
+            <div class="q-explanation" hidden>1011₂ = 11, 1101₂ = 13. Сумма равна 24, а 24 = 16 + 8 = 11000₂. При сложении в столбик единица переносится в следующий разряд, когда 1 + 1 = 10₂.</div>
+          </div>
+
+          <!-- 10 -->
+          <div class="question-card" data-correct="2" aria-labelledby="q10title">
+            <div class="q-title" id="q10title"><span class="q-num">10</span><span>Чему равно произведение 110₂ × 11₂?</span></div>
+            <div class="options">
+              <label class="option"><input type="radio" name="q10" value="0"><span class="option-key">А</span><span class="option-text">1100₂</span></label>
+              <label class="option"><input type="radio" name="q10" value="1"><span class="option-key">Б</span><span class="option-text">1010₂</span></label>
+              <label class="option"><input type="radio" name="q10" value="2"><span class="option-key">В</span><span class="option-text">10010₂</span></label>
+              <label class="option"><input type="radio" name="q10" value="3"><span class="option-key">Г</span><span class="option-text">100100₂</span></label>
+            </div>
+            <div class="q-explanation" hidden>110₂ = 6, 11₂ = 3. Произведение равно 18. Переводим: 18 = 16 + 2 = 10010₂. Умножение на 11₂ — это сложение числа с самим собой, сдвинутым на один разряд: 110 + 1100 = 10010₂.</div>
+          </div>
+
+          <div class="quiz-actions">
+            <button class="btn btn-primary btn-lg" type="submit" id="submitQuiz">Проверить ответы</button>
+            <button class="btn btn-ghost" type="button" id="resetQuizTop">Сбросить</button>
+            <span class="hint" id="quizHint">Отвечено 0 из 10</span>
+          </div>
+        </form>
+
+        <div class="quiz-result" id="quizResult" hidden aria-live="polite">
+          <div class="score-ring" id="scoreRing" style="--p:0">
+            <div class="score-inner">
+              <span class="score-value" id="scoreValue">0</span>
+              <span class="score-total">из 10</span>
+            </div>
+          </div>
+          <div>
+            <div class="eyebrow" style="margin-bottom:.4rem">Результат</div>
+            <h2 id="resultTitle">Тест завершён</h2>
+            <p id="resultText"></p>
+            <div class="result-pct" id="resultPct"></div>
+            <div class="btn-row" style="margin-top:1rem">
+              <button class="btn btn-primary" type="button" id="retryBtn">Пройти ещё раз</button>
+              <a class="btn btn-ghost" href="theory.html">Повторить теорию</a>
+              <a class="btn btn-ghost" href="truth-table.html">Генератор таблиц</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-top">
+        <div>
+          <div class="footer-kicker">Учебный проект · информатика · 8В · 2026</div>
+          <p class="footer-big"><span>Системы</span><span>счисления</span></p>
+        </div>
+        <div class="footer-cols">
+          <div class="footer-col">
+            <h4>Разделы</h4>
+            <ul>
+              <li><a href="index.html">Главная</a></li>
+              <li><a href="theory.html">Реферат</a></li>
+              <li><a href="calculator.html">Калькулятор</a></li>
+              <li><a href="truth-table.html">Таблицы истинности</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Проект</h4>
+            <ul>
+              <li><a href="sources.html">Источники и изображения</a></li>
+              <li><a href="theory.html#comparison">Сравнительная таблица</a></li>
+              <li><a href="test.html#main">Итоговый тест</a></li>
+              <li><a href="index.html#about">О работе</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span><strong>Учебный проект · 8В · Иван Демидов</strong></span>
+        <span>Все вычисления выполняются в браузере · © 2026</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/site.js"></script>
+  <script src="assets/js/quiz.js"></script>
+</body>
+</html>
