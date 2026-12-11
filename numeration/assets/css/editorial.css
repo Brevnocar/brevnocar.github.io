@@ -96,8 +96,6 @@
   --font-display: "Oswald", "Arial Narrow", Impact, sans-serif;
   --mono: "IBM Plex Mono", "Cascadia Code", Consolas, monospace;
   --header-h: 76px;
-  --page-max: 2800px;
-  --page-gutter: clamp(32px, 4vw, 120px);
   --radius: 0px;
   --radius-sm: 0px;
   --shadow: none;
@@ -145,14 +143,12 @@
   outline-offset: 3px;
   border-radius: 0;
 }
-/* The shell stays full-width; comfortable reading measure lives on
-   .prose, .lead, .hero-sub and similar text modules, not on the page wrapper. */
 .theme-editorial .wrap {
-  width: min(var(--page-max), calc(100% - var(--page-gutter)));
+  width: min(1480px, calc(100% - clamp(32px, 5vw, 96px)));
   margin-inline: auto;
 }
 .theme-editorial .wrap-narrow {
-  width: min(1200px, calc(100% - var(--page-gutter)));
+  width: min(1120px, calc(100% - clamp(32px, 5vw, 96px)));
   margin-inline: auto;
 }
 .theme-editorial .sr-only {
@@ -188,7 +184,7 @@
   color: var(--ink);
   margin: 0 0 0.5em;
 }
-.theme-editorial h1 { font-size: clamp(3.4rem, 8.6vw, 12.5rem); text-transform: uppercase; }
+.theme-editorial h1 { font-size: clamp(3.4rem, 8.6vw, 9rem); text-transform: uppercase; }
 .theme-editorial h2 { font-size: clamp(2.5rem, 5.2vw, 5.4rem); }
 .theme-editorial h3 { font-size: clamp(1.5rem, 2.4vw, 2.2rem); line-height: 1.02; }
 .theme-editorial h4 { font-size: 1.15rem; line-height: 1.1; }
@@ -294,9 +290,9 @@
   grid-template-columns: auto 1fr auto auto;
   align-items: stretch;
   height: var(--header-h);
-  width: min(var(--page-max), calc(100% - var(--page-gutter)));
+  width: min(1600px, 100%);
   margin-inline: auto;
-  padding: 0;
+  padding: 0 clamp(18px, 3vw, 44px);
   gap: clamp(1rem, 3vw, 3rem);
 }
 .theme-editorial .brand {
@@ -904,7 +900,7 @@
   padding: clamp(2.4rem, 5vw, 5rem) 0 1.2rem;
   border-top: 1px solid var(--ink);
 }
-.theme-editorial .site-footer .wrap { width: min(var(--page-max), calc(100% - var(--page-gutter))); }
+.theme-editorial .site-footer .wrap { width: min(1600px, calc(100% - clamp(32px, 6vw, 96px))); }
 .theme-editorial .footer-top {
   display: grid;
   grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
@@ -2290,7 +2286,6 @@
 /* ---------- Sources ---------- */
 .theme-editorial .sources-page { padding: clamp(1.6rem, 3vw, 3rem) 0 clamp(3rem, 6vw, 6rem); }
 .theme-editorial .sources-layout { gap: clamp(2rem, 5vw, 5rem); }
-.theme-editorial .source-body { max-width: 110ch; }
 .theme-editorial .source-group { margin-bottom: clamp(2rem, 4vw, 3.5rem); }
 .theme-editorial .source-group h2 {
   font-size: clamp(1.8rem, 3.4vw, 3rem);
@@ -2514,22 +2509,6 @@
 .theme-editorial .toast.error { border-left-color: var(--orange); }
 
 /* ---------- Responsive ---------- */
-@media (min-width: 1500px) {
-  .theme-editorial .quiz-form {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.2rem;
-    align-items: start;
-  }
-  .theme-editorial .quiz-form .question-card { margin-bottom: 0; }
-  .theme-editorial .quiz-form .quiz-actions { grid-column: 1 / -1; }
-}
-
-@media (min-width: 1800px) {
-  .theme-editorial h1 { font-size: clamp(12.5rem, 9.5vw, 16rem); }
-  .theme-editorial .hero-title { font-size: clamp(12.6rem, 10.5vw, 16rem); }
-  .theme-editorial .calc-hero h1 { font-size: clamp(12rem, 10vw, 15rem); }
-}
-
 @media (max-width: 1180px) {
   .theme-editorial .site-nav { gap: 0.8rem; }
   .theme-editorial .site-nav a { font-size: 0.6rem; }
