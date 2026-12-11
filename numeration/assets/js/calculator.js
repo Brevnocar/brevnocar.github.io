@@ -89,6 +89,7 @@
     });
     fromAlphabet.textContent = BASE_INFO[state.from].alphabet;
     toAlphabet.textContent = BASE_INFO[state.to].alphabet;
+    input.placeholder = 'Например, ' + (EXAMPLES[state.from] || ['25'])[0];
     path.textContent = state.from + ' → ' + state.to;
   }
 
